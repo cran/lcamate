@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Juan C. Gaviria-Chaverra" />
+
+<meta name="date" content="2026-11-25" />
+
+<title>Teaching guide: exercises and review criteria / Guía para el docente</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Teaching guide: exercises and review
+criteria / Guía para el docente</h1>
+<h4 class="author">Juan C. Gaviria-Chaverra</h4>
+<h4 class="date">2026-11-25</h4>
+
+
+
+<p>This guide goes with the tutorials <em>lcamate-tutorial</em>
+(English) and <em>lcamate-tutorial-es</em> (Español), which use
+<strong>invented data</strong>. Esta guía acompaña a los tutoriales y
+usa <strong>datos inventados</strong>.</p>
+<div id="english" class="section level2">
+<h2>English</h2>
+<div id="aims" class="section level3">
+<h3>Aims</h3>
+<p>After the course unit a student can (1) build a model from tables of
+exchanges, (2) read scores and contributions, (3) distinguish the
+<em>interval</em> of a result from the <em>Monte Carlo error</em>, (4)
+read the <em>uncertainty coverage</em> and say what it implies, (5)
+compare two alternatives with a paired simulation and report an effect
+size, and (6) state what the data do <strong>not</strong> allow to
+conclude.</p>
+</div>
+<div id="exercises" class="section level3">
+<h3>Exercises</h3>
+<ol style="list-style-type: decimal">
+<li><strong>Contributions.</strong> Which process dominates the reusable
+cup? What would you need to know about it to improve the estimate?</li>
+<li><strong>Precision.</strong> Run <code>lca_mc()</code> with 100, 1000
+and 10000 iterations and the same seed. What changes in the interval and
+what in the Monte Carlo error?</li>
+<li><strong>Coverage.</strong> Fix all lognormal exchanges (set
+<code>utype</code> to 0) except one. What happens to the coverage and to
+the interval? What does a narrow interval mean in that case?</li>
+<li><strong>Pairing.</strong> Repeat the comparison with
+<code>paired = FALSE</code>. Why is the interval wider? Which
+alternative looks better and with what probability?</li>
+<li><strong>Break-even.</strong> Find, with <code>lca_scale()</code>,
+the number of uses at which the two deterministic scores are equal. Then
+ask: how would you report the uncertainty of that number?</li>
+<li><strong>Design.</strong> Which of the three factors of the tutorial
+has the largest effect? Change the levels (for example uses between 20
+and 60). Does the ranking change?</li>
+<li><strong>Pedigree.</strong> Remove the distributions and score two
+processes. Write down why you chose each score. Compare your scores with
+a classmate’s and see how much the scenario interval changes.</li>
+<li><strong>Report.</strong> Produce a report with
+<code>lca_report()</code>, and edit the goal and the assumptions so that
+a reader knows the data are invented.</li>
+</ol>
+</div>
+<div id="criteria-for-review" class="section level3">
+<h3>Criteria for review</h3>
+<p>A good answer, whatever the numbers:</p>
+<ul>
+<li>states the functional unit and the units of every result;</li>
+<li>reports an interval or a probability together with the coverage, not
+a single number;</li>
+<li>does <strong>not</strong> use a p-value on simulated draws;</li>
+<li>separates what comes from the data from what was assumed (for
+example the pedigree scenario);</li>
+<li>does not conclude that one cup is “better” from invented data, and
+says what real data would be needed.</li>
+</ul>
+<p>Because the data are invented, there is no “correct” ranking. The
+checks below only verify that students reproduce the computations.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">lca_model</span>(<span class="fu">read.csv</span>(<span class="fu">ext</span>(<span class="st">&quot;cup_exchanges.csv&quot;</span>)), <span class="fu">read.csv</span>(<span class="fu">ext</span>(<span class="st">&quot;cup_cf.csv&quot;</span>)))</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">c</span>(<span class="at">disposable =</span> <span class="fu">lca_calc</span>(m, <span class="fu">c</span>(<span class="at">serving_disposable =</span> <span class="dv">1</span>), <span class="st">&quot;GWP100&quot;</span>)<span class="sc">$</span>score,</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>  <span class="at">reusable   =</span> <span class="fu">lca_calc</span>(m, <span class="fu">c</span>(<span class="at">serving_reusable =</span> <span class="dv">1</span>),   <span class="st">&quot;GWP100&quot;</span>)<span class="sc">$</span>score)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="co">#&gt; disposable   reusable </span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="co">#&gt; 0.03129444 0.03073680</span></span></code></pre></div>
+<p>The deterministic values above can be used to check that a student’s
+model was built correctly (the data are the same for everyone).
+Stochastic results depend on <code>seed</code> and <code>n</code>: ask
+students to report both.</p>
+</div>
+</div>
+<div id="español" class="section level2">
+<h2>Español</h2>
+<div id="objetivos" class="section level3">
+<h3>Objetivos</h3>
+<p>Al terminar la unidad, el estudiante puede (1) construir un modelo a
+partir de tablas de intercambios, (2) leer resultados y contribuciones,
+(3) distinguir el <em>intervalo</em> de un resultado del <em>error de
+Monte Carlo</em>, (4) leer la <em>cobertura de incertidumbre</em> y
+decir qué implica, (5) comparar dos alternativas con una simulación
+pareada y reportar un tamaño de efecto, y (6) decir qué es lo que los
+datos <strong>no</strong> permiten concluir.</p>
+</div>
+<div id="ejercicios" class="section level3">
+<h3>Ejercicios</h3>
+<ol style="list-style-type: decimal">
+<li><strong>Contribuciones.</strong> ¿Qué proceso domina el vaso
+reutilizable? ¿Qué necesitaría saber de él para mejorar la
+estimación?</li>
+<li><strong>Precisión.</strong> Corra <code>lca_mc()</code> con 100,
+1000 y 10000 iteraciones y la misma semilla. ¿Qué cambia en el intervalo
+y qué en el error de Monte Carlo?</li>
+<li><strong>Cobertura.</strong> Deje fijos todos los intercambios
+lognormales (ponga <code>utype</code> en 0) salvo uno. ¿Qué pasa con la
+cobertura y con el intervalo? ¿Qué significa un intervalo estrecho en
+ese caso?</li>
+<li><strong>Pareo.</strong> Repita la comparación con
+<code>paired = FALSE</code>. ¿Por qué el intervalo es más ancho? ¿Qué
+alternativa parece mejor y con qué probabilidad?</li>
+<li><strong>Punto de equilibrio.</strong> Encuentre, con
+<code>lca_scale()</code>, el número de usos en que los dos resultados
+deterministas son iguales. Luego pregúntese: ¿cómo reportaría la
+incertidumbre de ese número?</li>
+<li><strong>Diseño.</strong> ¿Cuál de los tres factores del tutorial
+tiene el mayor efecto? Cambie los niveles (por ejemplo usos entre 20 y
+60). ¿Cambia el orden?</li>
+<li><strong>Pedigrí.</strong> Quite las distribuciones y califique dos
+procesos. Escriba por qué eligió cada puntaje. Compare sus puntajes con
+los de un compañero y vea cuánto cambia el intervalo del escenario.</li>
+<li><strong>Informe.</strong> Genere un informe con
+<code>lca_report()</code> y edite el objetivo y los supuestos para que
+un lector sepa que los datos son inventados.</li>
+</ol>
+</div>
+<div id="criterios-de-revisión" class="section level3">
+<h3>Criterios de revisión</h3>
+<p>Una buena respuesta, sean cuales sean los números:</p>
+<ul>
+<li>indica la unidad funcional y las unidades de cada resultado;</li>
+<li>reporta un intervalo o una probabilidad junto con la cobertura, no
+un número suelto;</li>
+<li><strong>no</strong> usa un valor p sobre valores simulados;</li>
+<li>separa lo que viene de los datos de lo que se supuso (por ejemplo el
+escenario de pedigrí);</li>
+<li>no concluye que un vaso sea “mejor” con datos inventados, y dice qué
+datos reales harían falta.</li>
+</ul>
+<p>Como los datos son inventados, no hay un orden “correcto”. La
+verificación de arriba solo comprueba que los estudiantes reproducen los
+cálculos. Los resultados estocásticos dependen de <code>seed</code> y
+<code>n</code>: pida que se reporten ambos.</p>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

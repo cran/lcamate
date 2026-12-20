@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Juan C. Gaviria-Chaverra" />
+
+<meta name="date" content="2026-11-25" />
+
+<title>Reproducible matrix LCA with lcamate: a USLCI case study</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Reproducible matrix LCA with lcamate: a
+USLCI case study</h1>
+<h4 class="author">Juan C. Gaviria-Chaverra</h4>
+<h4 class="date">2026-11-25</h4>
+
+
+
+<div id="aim-and-scope" class="section level2">
+<h2>1. Aim and scope</h2>
+<p><code>lcamate</code> computes life cycle assessment (LCA) results
+with the matrix method of ISO 14044 and is designed so that its results
+can be checked against other engines. This vignette follows one open
+data source, the U.S. Life Cycle Inventory Database (USLCI), from the
+raw openLCA JSON-LD export to validated impact scores, and then shows
+the uncertainty and comparison tools of the package.</p>
+<p>Two things are kept separate throughout:</p>
+<ul>
+<li><strong>What is measured here</strong>: numerical agreement with
+openLCA and Brightway, computed when this vignette is built.</li>
+<li><strong>What is assumed</strong>: the interpretation of the database
+(unit conversion, link rules) and the impact method. Agreement with
+another engine validates the solver, not the interpretation of the
+data.</li>
+</ul>
+<p>All files used below ship with the package
+(<code>inst/extdata</code>), so every number can be reproduced.</p>
+</div>
+<div id="reading-a-uslci-export-and-checking-link-quality" class="section level2">
+<h2>2. Reading a USLCI export and checking link quality</h2>
+<p>A JSON-LD export of USLCI is a collection of processes whose
+technosphere inputs point to a default provider.
+<code>read_uslci()</code> reads the folders <code>processes/</code> and
+<code>flows/</code> and builds a model in <em>cut-off mode</em>: inputs
+without a valid provider inside the database are not followed, and each
+process records how complete its linking is. The package includes a
+miniature export of seven processes (one of them reduced in size) that
+exercises every rule.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>m_mini <span class="ot">&lt;-</span> <span class="fu">read_uslci</span>(<span class="fu">ext</span>(<span class="st">&quot;uslci_mini&quot;</span>))</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>m_mini</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="co">#&gt; &lt;lca_model&gt; 7 processes, 83 elementary flows, 2 technosphere links</span></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="co">#&gt; methods: GWP100</span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="fu">str</span>(m_mini<span class="sc">$</span>report)</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="co">#&gt; List of 6</span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="co">#&gt;  $ r1_reclassified : int 2</span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co">#&gt;  $ r2_refused      : int 3</span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="co">#&gt;  $ skipped_unit    : int 0</span></span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a><span class="co">#&gt;  $ skipped_property: int 0</span></span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a><span class="co">#&gt;  $ n_processes     : int 7</span></span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a><span class="co">#&gt;  $ uncertainty     :List of 8</span></span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a><span class="co">#&gt;   ..$ lognormal        : int 0</span></span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a><span class="co">#&gt;   ..$ triangular       : int 0</span></span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a><span class="co">#&gt;   ..$ uniform          : int 0</span></span>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a><span class="co">#&gt;   ..$ degenerate       : int 0</span></span>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a><span class="co">#&gt;   ..$ unsupported      : int 0</span></span>
+<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a><span class="co">#&gt;   ..$ none             : int 86</span></span>
+<span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a><span class="co">#&gt;   ..$ n_exchanges      : int 86</span></span>
+<span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a><span class="co">#&gt;   ..$ share_with_spread: num 0</span></span></code></pre></div>
+<p>The <code>report</code> counts what the reader had to decide:</p>
+<ul>
+<li><code>r1_reclassified</code>: land transformation/occupation inputs
+typed as products but without any producer (rule R1: treated as resource
+flows);</li>
+<li><code>r2_refused</code>: default-provider links that point to a
+process whose reference flow is <em>not</em> the flow being consumed
+(rule R2: link refused);</li>
+<li><code>skipped_unit</code> and <code>skipped_property</code>:
+exchanges that could not be converted.</li>
+</ul>
+<p>Why R2 matters: in the complete 1.2026-03.0 export we analysed (1,341
+processes), 219 default-provider links pointed to a process producing a
+different flow (for example gasoline consumed, diesel supplied), about
+5% of the provider links. In the earlier 1.2025-06.0 export (962
+processes), keeping such links made the technosphere matrix
+non-productive (spectral radius of the consumption matrix 11.3, with
+negative supplies), and refusing them gave a productive system (spectral
+radius 0.65). These figures come from our analysis of the full exports;
+they are quoted here, not recomputed by the vignette.</p>
+<p>The completeness of each process is the share of its technosphere
+inputs that are linked:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>info <span class="ot">&lt;-</span> m_mini<span class="sc">$</span>info</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>info<span class="sc">$</span>name <span class="ot">&lt;-</span> <span class="fu">short</span>(info<span class="sc">$</span>name, <span class="dv">40</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>info[<span class="fu">order</span>(info<span class="sc">$</span>completeness), <span class="fu">c</span>(<span class="st">&quot;name&quot;</span>, <span class="st">&quot;n_tech&quot;</span>, <span class="st">&quot;n_linked&quot;</span>, <span class="st">&quot;completeness&quot;</span>)]</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt;                                       name n_tech n_linked completeness</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt; 3 Petroleum refined; for energy use; at p…      1        0   0.00000000</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; 7 Natural gas; production mixture; at pro…      2        0   0.00000000</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; 1          Petroleum refining; at refinery     17        1   0.05882353</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; 2 Enzyme; alpha-amylase, novozyme liquozy…      0        0   1.00000000</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt; 4 Effluent release; from 5-stage bardenph…      0        0   1.00000000</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt; 5      Corn; decomposition; 15.5% moisture      0        0   1.00000000</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt; 6 Natural gas; processed for energy use; …      1        1   1.00000000</span></span></code></pre></div>
+<p>A completeness below 1 means that part of the supply chain is cut
+off, so the score of that process is a <strong>lower bound</strong>, not
+a result to report. In the full export, only 27 of 1,341 processes are
+closed without any external library; all 27 are leaf processes without
+technosphere inputs. Chains such as electric trucks depend on the
+separate <em>eLCI electricity baseline</em> library that the JSON-LD
+only references. This is a property of the data distribution, not of the
+package.</p>
+</div>
+<div id="a-validated-subgraph" class="section level2">
+<h2>3. A validated subgraph</h2>
+<p>To exercise the solver on real chains, the package ships the closure
+of twelve USLCI processes together with the eLCI electricity library:
+583 processes, restricted to the elementary flows that have a GWP100
+factor. These twelve were also calculated with the openLCA engine
+(olca-core 2.6.2) on the full databases.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>procs <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">ext</span>(<span class="st">&quot;uslci_subgraph_processes.csv&quot;</span>), <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">read_lca_csv</span>(<span class="fu">ext</span>(<span class="st">&quot;uslci_subgraph_exchanges.csv&quot;</span>), <span class="fu">ext</span>(<span class="st">&quot;uslci_subgraph_cf.csv&quot;</span>),</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>                  <span class="at">processes =</span> procs<span class="sc">$</span>process)</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>m</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt; &lt;lca_model&gt; 583 processes, 15 elementary flows, 1316 technosphere links</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; methods: GWP100</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>labels <span class="ot">&lt;-</span> <span class="fu">setNames</span>(procs<span class="sc">$</span>name, procs<span class="sc">$</span>process)</span></code></pre></div>
+<div id="agreement-with-openlca" class="section level3">
+<h3>3.1 Agreement with openLCA</h3>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>ref <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">ext</span>(<span class="st">&quot;uslci_subgraph_openlca_gwp.csv&quot;</span>), <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">lca_scores</span>(m, <span class="st">&quot;GWP100&quot;</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>cmp <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>  <span class="at">process =</span> <span class="fu">short</span>(ref<span class="sc">$</span>name, <span class="dv">55</span>),</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>  <span class="at">lcamate =</span> <span class="fu">unname</span>(scores[ref<span class="sc">$</span>pid]),</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>  <span class="at">openLCA =</span> ref<span class="sc">$</span>gwp_olca)</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>rel <span class="ot">&lt;-</span> <span class="fu">abs</span>(cmp<span class="sc">$</span>lcamate <span class="sc">-</span> cmp<span class="sc">$</span>openLCA) <span class="sc">/</span> <span class="fu">abs</span>(cmp<span class="sc">$</span>openLCA)</span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>cmp<span class="sc">$</span>rel_diff <span class="ot">&lt;-</span> <span class="fu">formatC</span>(rel, <span class="at">format =</span> <span class="st">&quot;e&quot;</span>, <span class="at">digits =</span> <span class="dv">1</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(cmp, <span class="at">digits =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="cn">NA</span>), <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">scientific =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">&quot;GWP100 per unit of reference flow (kg CO2-eq, simplified method).&quot;</span>)</span></code></pre></div>
+<table>
+<caption>GWP100 per unit of reference flow (kg CO2-eq, simplified
+method).</caption>
+<colgroup>
+<col width="64%" />
+<col width="12%" />
+<col width="12%" />
+<col width="10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">process</th>
+<th align="right">lcamate</th>
+<th align="right">openLCA</th>
+<th align="left">rel_diff</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Transport, single unit truck; electricity powered;
+Alas</td>
+<td align="right">0.07404922</td>
+<td align="right">0.07404922</td>
+<td align="left">4.2e-12</td>
+</tr>
+<tr class="even">
+<td align="left">Transport, single unit truck; electricity powered;
+Nort</td>
+<td align="right">0.06119791</td>
+<td align="right">0.06119791</td>
+<td align="left">7.9e-12</td>
+</tr>
+<tr class="odd">
+<td align="left">Effluent release; from 5-stage bardenpho membrane
+biore</td>
+<td align="right">0.00342655</td>
+<td align="right">0.00342655</td>
+<td align="left">6.1e-15</td>
+</tr>
+<tr class="even">
+<td align="left">Transport, light commercial truck; electricity
+powered;</td>
+<td align="right">0.12974437</td>
+<td align="right">0.12974437</td>
+<td align="left">2.6e-12</td>
+</tr>
+<tr class="odd">
+<td align="left">Transport, combination truck; long-haul; electricity
+po</td>
+<td align="right">0.10363081</td>
+<td align="right">0.10363081</td>
+<td align="left">4.2e-12</td>
+</tr>
+<tr class="even">
+<td align="left">Corn; decomposition; 15.5% moisture</td>
+<td align="right">1.40000000</td>
+<td align="right">1.40000000</td>
+<td align="left">0.0e+00</td>
+</tr>
+<tr class="odd">
+<td align="left">Transport, light commercial truck; electricity
+powered;</td>
+<td align="right">0.09103096</td>
+<td align="right">0.09103096</td>
+<td align="left">3.2e-12</td>
+</tr>
+<tr class="even">
+<td align="left">Transport, combination truck; short-haul; electricity
+p</td>
+<td align="right">0.06104156</td>
+<td align="right">0.06104156</td>
+<td align="left">3.8e-12</td>
+</tr>
+<tr class="odd">
+<td align="left">Transport, combination truck; long-haul; electricity
+po</td>
+<td align="right">0.08004009</td>
+<td align="right">0.08004009</td>
+<td align="left">2.6e-12</td>
+</tr>
+<tr class="even">
+<td align="left">Transport, combination truck; electricity powered;
+Sout</td>
+<td align="right">0.07490901</td>
+<td align="right">0.07490901</td>
+<td align="left">3.8e-12</td>
+</tr>
+<tr class="odd">
+<td align="left">Transport, combination truck; electricity powered;
+Sout</td>
+<td align="right">0.06257443</td>
+<td align="right">0.06257443</td>
+<td align="left">2.6e-12</td>
+</tr>
+<tr class="even">
+<td align="left">Extrusion; at plant</td>
+<td align="right">0.22088526</td>
+<td align="right">0.22088526</td>
+<td align="left">4.2e-12</td>
+</tr>
+</tbody>
+</table>
+<p>The largest relative difference is 7.9e-12. Reading the result
+requires three caveats that we state rather than hide:</p>
+<ol style="list-style-type: decimal">
+<li>Nine of the twelve processes are electric trucks; the others are two
+leaf processes (an effluent release and corn decomposition) and one
+extrusion process. The comparison covers few process types.</li>
+<li>The GWP100 used here is a <strong>simplified</strong> method (IPCC
+AR5 values for 14 gases and CO<span class="math inline">\(_2\)</span>
+uptake as -1). It is meant to validate the engine, not for reporting.
+Use a full impact method for real studies.</li>
+<li>Both engines read the same data. Agreement shows that the matrix
+algebra and the inventories coincide, not that the data were interpreted
+correctly.</li>
+</ol>
+</div>
+<div id="contributions" class="section level3">
+<h3>3.2 Contributions</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>pid <span class="ot">&lt;-</span> ref<span class="sc">$</span>pid[<span class="fu">grepl</span>(<span class="st">&quot;Extrusion&quot;</span>, ref<span class="sc">$</span>name)][<span class="dv">1</span>]</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">lca_calc</span>(m, <span class="fu">setNames</span>(<span class="dv">1</span>, pid), <span class="st">&quot;GWP100&quot;</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>res<span class="sc">$</span>score</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt; [1] 0.2208853</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="fu">lca_contrib</span>(res, <span class="at">n =</span> <span class="dv">5</span>, <span class="at">labels =</span> <span class="fu">setNames</span>(<span class="fu">short</span>(procs<span class="sc">$</span>name, <span class="dv">50</span>), procs<span class="sc">$</span>process))</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt;                                              process contribution      share</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; 1 Electricity - COAL - Midcontinent Independent Sys…  0.020527077 0.09293095</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; 2      Electricity - COAL - PJM Interconnection, LLC  0.017326599 0.07844163</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; 3       Electricity - GAS - PJM Interconnection, LLC  0.013964256 0.06321950</span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; 4 natural gas extraction and processing - Appalachi…  0.011783599 0.05334715</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt; 5          Electricity - COAL - Southwest Power Pool  0.009351333 0.04233570</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt; 6                                               Rest  0.147932399 0.66972507</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">plot_contributions</span>(res, <span class="at">n =</span> <span class="dv">6</span>, <span class="at">labels =</span> <span class="fu">setNames</span>(<span class="fu">short</span>(procs<span class="sc">$</span>name, <span class="dv">50</span>), procs<span class="sc">$</span>process))</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<p>Contributions are exact: they sum to the score. Every bar carries its
+value and share, so the figure can be read without estimating from the
+axis.</p>
+</div>
+<div id="scores-of-all-processes-at-once" class="section level3">
+<h3>3.3 Scores of all processes at once</h3>
+<p><code>lca_scores()</code> solves one sparse system for the unit score
+of every process. Each score is per unit of the process’s own reference
+flow (MJ, kg, item, …), so scores are only comparable between processes
+with the same unit. As an example, the electricity consumption mixes of
+the eLCI library (all per MJ):</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">lca_scores</span>(m, <span class="st">&quot;GWP100&quot;</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>mix <span class="ot">&lt;-</span> <span class="fu">grepl</span>(<span class="st">&quot;^Electricity; at grid; consumption mix&quot;</span>, labels[<span class="fu">names</span>(s)])</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">sort</span>(s[mix], <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">data.frame</span>(<span class="at">process =</span> <span class="fu">unname</span>(<span class="fu">short</span>(labels[<span class="fu">names</span>(s)], <span class="dv">60</span>)), <span class="at">GWP100_per_MJ =</span> <span class="fu">unname</span>(s)), <span class="dv">5</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt;                                                    process GWP100_per_MJ</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; 1 Electricity; at grid; consumption mix - Southwest - FERC    0.14111681</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; 2          Electricity; at grid; consumption mix - US - US    0.12536143</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt; 3       Electricity; at grid; consumption mix - PJM - FERC    0.12480042</span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt; 4     Electricity; at grid; consumption mix - ERCOT - FERC    0.12076620</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt; 5     Electricity; at grid; consumption mix - CAISO - FERC    0.08590415</span></span></code></pre></div>
+</div>
+</div>
+<div id="agreement-with-brightway-on-a-small-database" class="section level2">
+<h2>4. Agreement with Brightway on a small database</h2>
+<p>The USLCI comparison above is with openLCA. For Brightway we use a
+small database (seven processes, three flows) in which the same
+exchanges were loaded in Brightway and in <code>lcamate</code>, with
+deterministic results saved in the package.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>ex <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">ext</span>(<span class="st">&quot;toy_exchanges.csv&quot;</span>)); cf <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">ext</span>(<span class="st">&quot;toy_cf.csv&quot;</span>))</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>mt <span class="ot">&lt;-</span> <span class="fu">lca_model</span>(ex, cf)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>det <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">ext</span>(<span class="st">&quot;toy_brightway_det.csv&quot;</span>))</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>mats <span class="ot">&lt;-</span> <span class="fu">lca_matrices</span>(mt)</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">unique</span>(det<span class="sc">$</span>demand)</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>rel <span class="ot">&lt;-</span> <span class="fu">vapply</span>(d, <span class="cf">function</span>(x) {</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>  r <span class="ot">&lt;-</span> <span class="fu">lca_calc</span>(mt, <span class="fu">setNames</span>(<span class="fu">as.numeric</span>(<span class="fu">sub</span>(<span class="st">&quot;^.*x&quot;</span>, <span class="st">&quot;&quot;</span>, x)), <span class="fu">sub</span>(<span class="st">&quot;x[0-9]+$&quot;</span>, <span class="st">&quot;&quot;</span>, x)), <span class="st">&quot;GWP100&quot;</span>, mats)</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>  b <span class="ot">&lt;-</span> det<span class="sc">$</span>value[det<span class="sc">$</span>demand <span class="sc">==</span> x <span class="sc">&amp;</span> det<span class="sc">$</span>quantity <span class="sc">==</span> <span class="st">&quot;GWP100&quot;</span>]</span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>  <span class="fu">abs</span>(r<span class="sc">$</span>score <span class="sc">-</span> b) <span class="sc">/</span> <span class="fu">abs</span>(b)</span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a>}, <span class="dv">0</span>)</span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">n_demands =</span> <span class="fu">length</span>(d), <span class="at">max_relative_difference =</span> <span class="fu">max</span>(rel))</span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt;   n_demands max_relative_difference</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt; 1         8            2.057632e-08</span></span></code></pre></div>
+<p>Differences of this size are consistent with Brightway storing
+characterization factors in single precision; we have not isolated that
+cause separately here.</p>
+</div>
+<div id="uncertainty-independent-draws-error-and-number-of-iterations" class="section level2">
+<h2>5. Uncertainty: independent draws, error and number of
+iterations</h2>
+<p><code>lca_mc()</code> samples every exchange with a lognormal
+distribution (<code>utype == 2</code>) independently, in the same way
+for all impact methods, and returns the scores.
+<code>lca_mc_error()</code> reports the Monte Carlo error of the mean
+and the number of iterations needed for a target relative error.</p>
+<div id="uncertainty-carried-by-uslci-itself" class="section level3">
+<h3>5.1 Uncertainty carried by USLCI itself</h3>
+<p><code>read_uslci()</code> imports the uncertainty distributions that
+USLCI exchanges carry (lognormal, triangular and uniform) and counts
+what it found in <code>report$uncertainty</code>. Distributions that
+cannot be used (for example a triangular distribution whose mode lies
+outside its range, or a lognormal with a non-positive median) are
+counted as <code>unsupported</code> and left fixed. The package ships
+seven processes that contain one case of each kind:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>m_unc <span class="ot">&lt;-</span> <span class="fu">read_uslci</span>(<span class="fu">ext</span>(<span class="st">&quot;uslci_unc&quot;</span>))</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="fu">str</span>(m_unc<span class="sc">$</span>report<span class="sc">$</span>uncertainty)</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="co">#&gt; List of 8</span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co">#&gt;  $ lognormal        : int 4</span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="co">#&gt;  $ triangular       : int 2</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co">#&gt;  $ uniform          : int 1</span></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="co">#&gt;  $ degenerate       : int 0</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co">#&gt;  $ unsupported      : int 1</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt;  $ none             : int 11</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt;  $ n_exchanges      : int 19</span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt;  $ share_with_spread: num 0.368</span></span></code></pre></div>
+<p>This should be read with caution. In the complete USLCI export of
+version 1.2026-03.0 (77,986 exchanges in 5,651 processes) only 492
+exchanges carry a distribution with an actual spread, and 5,117 of 5,129
+lognormal entries have a geometric standard deviation of exactly 1, that
+is, no spread at all. A Monte Carlo run on USLCI therefore propagates
+<em>the uncertainty that is documented</em>, which is a small part of
+the total. To make this visible, the package reports a coverage
+indicator and warns when it is low:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="co"># The fixture has no climate-relevant flows, so an illustrative method is used:</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="co"># the mass of all elementary flows (every factor equal to 1).</span></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>m_unc<span class="sc">$</span>C <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">emitted_mass =</span> <span class="fu">setNames</span>(<span class="fu">rep</span>(<span class="dv">1</span>, <span class="fu">length</span>(m_unc<span class="sc">$</span>flows)), m_unc<span class="sc">$</span>flows))</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>p_corn <span class="ot">&lt;-</span> m_unc<span class="sc">$</span>processes[m_unc<span class="sc">$</span>info<span class="sc">$</span>name <span class="sc">==</span> <span class="st">&quot;Corn wet milling; operations&quot;</span>]</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>p_alum <span class="ot">&lt;-</span> m_unc<span class="sc">$</span>processes[<span class="fu">grepl</span>(<span class="st">&quot;^Potassium sulphate&quot;</span>, m_unc<span class="sc">$</span>info<span class="sc">$</span>name)]</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="fu">unlist</span>(<span class="fu">lca_uncertainty_coverage</span>(m_unc, <span class="fu">setNames</span>(<span class="dv">1</span>, p_corn), <span class="st">&quot;emitted_mass&quot;</span>))</span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co">#&gt;            n_exchanges            n_uncertain        share_exchanges </span></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co">#&gt;             19.0000000              7.0000000              0.3684211 </span></span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt;           share_active share_bio_contribution     share_bio_scenario </span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt;              1.0000000              1.0000000              0.0000000</span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="fu">unlist</span>(<span class="fu">lca_uncertainty_coverage</span>(m_unc, <span class="fu">setNames</span>(<span class="dv">1</span>, p_alum), <span class="st">&quot;emitted_mass&quot;</span>))</span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt;            n_exchanges            n_uncertain        share_exchanges </span></span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="co">#&gt;             19.0000000              7.0000000              0.3684211 </span></span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a><span class="co">#&gt;           share_active share_bio_contribution     share_bio_scenario </span></span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a><span class="co">#&gt;              0.8000000              0.2993198              0.0000000</span></span></code></pre></div>
+<p><code>share_bio_contribution</code> is the share of the (absolute)
+direct elementary-flow contributions that comes from exchanges with a
+varying distribution. Narrow intervals in a result with low coverage
+mean <em>lack of information</em>, not low uncertainty.
+<code>lca_mc_summary()</code>, <code>lca_compare_summary()</code> and
+<code>lca_doe_effects()</code> repeat this figure and warn below
+50%.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>x_unc <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  <span class="fu">lca_mc</span>(m_unc, <span class="fu">setNames</span>(<span class="dv">1</span>, p_alum), <span class="st">&quot;emitted_mass&quot;</span>, <span class="at">n =</span> <span class="dv">500</span>, <span class="at">seed =</span> <span class="dv">1</span>))</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="fu">lca_mc_summary</span>(x_unc)</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt; Warning: only 29.9% of the elementary-flow contributions have a varying</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; uncertainty distribution; the intervals reflect only the uncertainty defined in</span></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; the data, not the total uncertainty (see lca_uncertainty_coverage())</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt;         method   n     mean         sd         cv   median     q2.5    q97.5</span></span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="co">#&gt; 1 emitted_mass 500 1.474904 0.05953769 0.04036715 1.473669 1.368089 1.598524</span></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="co">#&gt;     mc_rel_se unc_coverage</span></span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a><span class="co">#&gt; 1 0.001805274    0.2993198</span></span></code></pre></div>
+</div>
+<div id="independent-draws-error-and-number-of-iterations-on-the-toy-database" class="section level3">
+<h3>5.2 Independent draws, error and number of iterations on the toy
+database</h3>
+<p>The functions work in the same way on any model. We use the small
+database with lognormal uncertainty to illustrate error and
+sensitivity.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">lca_mc</span>(mt, <span class="fu">c</span>(<span class="at">product =</span> <span class="dv">1</span>), <span class="st">&quot;GWP100&quot;</span>, <span class="at">n =</span> <span class="dv">500</span>, <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">keep_draws =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="fu">lca_mc_summary</span>(x)</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co">#&gt;   method   n     mean      sd       cv   median     q2.5    q97.5   mc_rel_se</span></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#&gt; 1 GWP100 500 10.59618 2.03132 0.191703 10.31714 7.435761 15.17124 0.008573218</span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt;   unc_coverage</span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt; 1            1</span></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="fu">lca_mc_error</span>(<span class="fu">unclass</span>(x)[, <span class="dv">1</span>], <span class="at">target_rel =</span> <span class="fl">0.01</span>)[<span class="fu">c</span>(<span class="st">&quot;n&quot;</span>, <span class="st">&quot;rel_se&quot;</span>, <span class="st">&quot;n_needed&quot;</span>)]</span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt; $n</span></span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt; [1] 500</span></span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="co">#&gt; $rel_se</span></span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a><span class="co">#&gt; [1] 0.008573218</span></span>
+<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="co">#&gt; $n_needed</span></span>
+<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a><span class="co">#&gt; [1] 368</span></span></code></pre></div>
+<p>The vignettes use a few hundred iterations to stay fast; for reported
+results use the <code>n_needed</code> above or more.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">plot_mc</span>(x)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<p>The summary reports effect sizes and intervals, not p-values. With
+simulated draws, a p-value only reflects the number of iterations: as
+Heijungs (2020) shows, a large number of runs can lead to rejecting
+hypotheses that should not be rejected. How many runs are enough for the
+<em>estimate</em> is a different question, answered by
+<code>lca_mc_error()</code>.</p>
+<p><code>lca_sens()</code> screens which uncertain exchanges drive the
+result by Spearman rank correlation. It is a screening measure, not a
+variance decomposition.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="fu">lca_sens</span>(x, <span class="at">top =</span> <span class="dv">4</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a><span class="co">#&gt;                         exchange       rho</span></span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a><span class="co">#&gt; 1          biosphere: CH4 -&gt; gas 0.6429730</span></span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a><span class="co">#&gt; 2 technosphere: steel -&gt; product 0.5478139</span></span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="co">#&gt; 3        biosphere: CO2 -&gt; steel 0.3962323</span></span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a><span class="co">#&gt; 4  technosphere: elec -&gt; product 0.1834856</span></span></code></pre></div>
+</div>
+</div>
+<div id="comparing-two-alternatives" class="section level2">
+<h2>6. Comparing two alternatives</h2>
+<p><code>lca_compare()</code> evaluates both alternatives on the
+<em>same</em> sampled matrices in every iteration, so uncertainty in
+what they share cancels in the difference.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>paired   <span class="ot">&lt;-</span> <span class="fu">lca_compare</span>(mt, <span class="fu">c</span>(<span class="at">product =</span> <span class="dv">1</span>), <span class="fu">c</span>(<span class="at">product =</span> <span class="fl">1.1</span>), <span class="st">&quot;GWP100&quot;</span>, <span class="at">n =</span> <span class="dv">500</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>unpaired <span class="ot">&lt;-</span> <span class="fu">lca_compare</span>(mt, <span class="fu">c</span>(<span class="at">product =</span> <span class="dv">1</span>), <span class="fu">c</span>(<span class="at">product =</span> <span class="fl">1.1</span>), <span class="st">&quot;GWP100&quot;</span>, <span class="at">n =</span> <span class="dv">500</span>, <span class="at">seed =</span> <span class="dv">1</span>,</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>                        <span class="at">paired =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">paired =</span> <span class="fu">lca_compare_summary</span>(paired), <span class="at">unpaired =</span> <span class="fu">lca_compare_summary</span>(unpaired))[</span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a>  , <span class="fu">c</span>(<span class="st">&quot;mean_diff&quot;</span>, <span class="st">&quot;diff_lower&quot;</span>, <span class="st">&quot;diff_upper&quot;</span>, <span class="st">&quot;prob_a_lower&quot;</span>)]</span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a><span class="co">#&gt;           mean_diff diff_lower diff_upper prob_a_lower</span></span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a><span class="co">#&gt; paired   -1.0596184  -1.517124 -0.7435761        1.000</span></span>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a><span class="co">#&gt; unpaired -0.9631479  -7.525787  5.1082014        0.614</span></span></code></pre></div>
+<p>Both estimate the same mean difference (they differ a little because
+the draws differ), but without pairing the interval is far wider and the
+probability that A is lower falls, although B is by construction 10%
+larger. This is why pairing matters when alternatives share
+processes.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="fu">plot_compare</span>(paired)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+<div id="design-of-experiments-on-a-model" class="section level2">
+<h2>7. Design of experiments on a model</h2>
+<p>Factors can be physical amounts or scenario choices.
+<code>lca_doe_run()</code> evaluates every run with common random
+numbers, and <code>lca_doe_effects()</code> returns effects with
+intervals and the probability that each effect is positive.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>design <span class="ot">&lt;-</span> <span class="fu">lca_doe_design</span>(<span class="fu">list</span>(<span class="at">steel =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">gas =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>)))</span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>fun <span class="ot">&lt;-</span> <span class="cf">function</span>(m, lv) <span class="fu">lca_scale</span>(<span class="fu">lca_scale</span>(m, <span class="st">&quot;steel&quot;</span>, <span class="st">&quot;product&quot;</span>, lv<span class="sc">$</span>steel),</span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a>                                 <span class="st">&quot;gas&quot;</span>, <span class="st">&quot;elec&quot;</span>, lv<span class="sc">$</span>gas)</span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a>run <span class="ot">&lt;-</span> <span class="fu">lca_doe_run</span>(mt, design, fun, <span class="fu">c</span>(<span class="at">product =</span> <span class="dv">1</span>), <span class="st">&quot;GWP100&quot;</span>, <span class="at">n =</span> <span class="dv">300</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a>eff <span class="ot">&lt;-</span> <span class="fu">lca_doe_effects</span>(run)</span>
+<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a>eff</span>
+<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a><span class="co">#&gt; &lt;lca_effects&gt; mode: model </span></span>
+<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a><span class="co">#&gt; (no p-values: effects over the Monte Carlo uncertainty of the inputs)</span></span>
+<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a><span class="co">#&gt; uncertainty coverage of the baseline model: 100.0% of elementary-flow contributions</span></span>
+<span id="cb17-10"><a href="#cb17-10" tabindex="-1"></a><span class="co">#&gt;       term effect  lower  upper prob_positive relative</span></span>
+<span id="cb17-11"><a href="#cb17-11" tabindex="-1"></a><span class="co">#&gt;      steel 9.0391 6.0624 12.782             1  0.50083</span></span>
+<span id="cb17-12"><a href="#cb17-12" tabindex="-1"></a><span class="co">#&gt;        gas 6.6214 1.8692 17.984             1  0.36687</span></span>
+<span id="cb17-13"><a href="#cb17-13" tabindex="-1"></a><span class="co">#&gt;  steel:gas 0.8853 0.2295  2.613             1  0.04905</span></span></code></pre></div>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="fu">plot_effects</span>(eff)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<p>In this mode the interval reflects the uncertainty of the inputs, and
+no p-values are given. When the responses are <strong>measured on real
+replicates</strong> (a laboratory or pilot-plant experiment whose
+inventory feeds the model), use the experimental mode, where the effects
+are fitted by least squares and confidence intervals and p-values are
+meaningful. The following uses synthetic responses only to show the
+interface:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a>d2 <span class="ot">&lt;-</span> <span class="fu">lca_doe_design</span>(<span class="fu">list</span>(<span class="at">A =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">B =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)), <span class="at">replicates =</span> <span class="dv">3</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">attr</span>(d2, <span class="st">&quot;coded&quot;</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> X[, <span class="st">&quot;A&quot;</span>] <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(X), <span class="at">sd =</span> <span class="fl">0.3</span>)   <span class="co"># synthetic, not data</span></span>
+<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a><span class="fu">lca_doe_effects</span>(d2, y)</span>
+<span id="cb19-6"><a href="#cb19-6" tabindex="-1"></a><span class="co">#&gt; &lt;lca_effects&gt; mode: experimental </span></span>
+<span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a><span class="co">#&gt;  term  effect     se   lower  upper   p_value relative</span></span>
+<span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a><span class="co">#&gt;     A 4.01767 0.2717  3.3911 4.6442 4.304e-07 0.397677</span></span>
+<span id="cb19-9"><a href="#cb19-9" tabindex="-1"></a><span class="co">#&gt;   A:B 0.16000 0.2717 -0.4665 0.7865 5.722e-01 0.015837</span></span>
+<span id="cb19-10"><a href="#cb19-10" tabindex="-1"></a><span class="co">#&gt;     B 0.05416 0.2717 -0.5724 0.6807 8.470e-01 0.005361</span></span></code></pre></div>
+<p>For fractional designs, <code>lca_doe_aliases()</code> shows which
+effects are confounded.</p>
+</div>
+<div id="other-impact-methods" class="section level2">
+<h2>8. Other impact methods</h2>
+<p>The built-in GWP100 is a convenience. <code>lca_method_gwp()</code>
+adds a GWP100 from the IPCC AR5 or AR6 tables by matching flow names;
+only gases whose values could be checked against the report are
+included, and others can be added with <code>extra</code>.</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a>mg <span class="ot">&lt;-</span> <span class="fu">lca_method_gwp</span>(m_mini, <span class="st">&quot;AR6&quot;</span>, <span class="at">ch4 =</span> <span class="st">&quot;fossil&quot;</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a>mg<span class="sc">$</span>method_report[, <span class="fu">c</span>(<span class="st">&quot;category&quot;</span>, <span class="st">&quot;n_flows_matched&quot;</span>, <span class="st">&quot;share_flows_matched&quot;</span>)]</span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a><span class="co">#&gt;     category n_flows_matched share_flows_matched</span></span>
+<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a><span class="co">#&gt; 1 GWP100_AR6               3          0.03614458</span></span></code></pre></div>
+<p>For complete methods, <code>read_olca_method()</code> reads an impact
+method published in openLCA JSON-LD format (for example TRACI or ReCiPe
+from the U.S. EPA) and links its factors to the flows of the model
+<strong>by identifier</strong>. The package does not distribute any
+method; you download the files and respect their license. The package
+includes a tiny method with <em>invented</em> factors, only to show the
+mechanism:</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a>mm <span class="ot">&lt;-</span> <span class="fu">read_olca_method</span>(<span class="fu">ext</span>(<span class="st">&quot;olca_method_mini&quot;</span>), m_mini, <span class="at">method =</span> <span class="st">&quot;method A&quot;</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a>mm<span class="sc">$</span>method_report[, <span class="fu">c</span>(<span class="st">&quot;category&quot;</span>, <span class="st">&quot;n_factors&quot;</span>, <span class="st">&quot;n_flows_matched&quot;</span>, <span class="st">&quot;skipped_formula&quot;</span>,</span>
+<span id="cb21-3"><a href="#cb21-3" tabindex="-1"></a>                     <span class="st">&quot;skipped_unit&quot;</span>, <span class="st">&quot;skipped_property&quot;</span>)]</span>
+<span id="cb21-4"><a href="#cb21-4" tabindex="-1"></a><span class="co">#&gt;                   category n_factors n_flows_matched skipped_formula</span></span>
+<span id="cb21-5"><a href="#cb21-5" tabindex="-1"></a><span class="co">#&gt; 1  Test climate (invented)         3               3               0</span></span>
+<span id="cb21-6"><a href="#cb21-6" tabindex="-1"></a><span class="co">#&gt; 2 Test toxicity (invented)         5               2               1</span></span>
+<span id="cb21-7"><a href="#cb21-7" tabindex="-1"></a><span class="co">#&gt; 3 Test no match (invented)         1               0               0</span></span>
+<span id="cb21-8"><a href="#cb21-8" tabindex="-1"></a><span class="co">#&gt;   skipped_unit skipped_property</span></span>
+<span id="cb21-9"><a href="#cb21-9" tabindex="-1"></a><span class="co">#&gt; 1            0                0</span></span>
+<span id="cb21-10"><a href="#cb21-10" tabindex="-1"></a><span class="co">#&gt; 2            1                1</span></span>
+<span id="cb21-11"><a href="#cb21-11" tabindex="-1"></a><span class="co">#&gt; 3            0                0</span></span></code></pre></div>
+<p>The report says what could not be applied: factors given only as
+formulas, in a unit that is not known, or for a flow property different
+from the reference property of the flow. Read
+<code>share_flows_matched</code> before interpreting a score: a method
+that characterises few of the flows of the model says nothing about the
+rest. These invented factors must not be used for any result.</p>
+<div id="traci" class="section level3">
+<h3>TRACI</h3>
+<p>The U.S. EPA publishes TRACI in two forms. <strong>TRACI 2.1</strong>
+comes as an openLCA JSON-LD export linked by flow identifier and is read
+with <code>read_olca_method()</code>. <strong>TRACI 2.2</strong> is a
+spreadsheet organised by substance (CAS number), and
+<code>read_traci()</code> reads it:</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">read_uslci</span>(<span class="st">&quot;path/to/uslci&quot;</span>)                <span class="co"># keeps the CAS number of each flow</span></span>
+<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">read_traci</span>(<span class="st">&quot;path/to/TRACI_2_2.xlsx&quot;</span>, m)    <span class="co"># needs the readxl package</span></span>
+<span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a>m<span class="sc">$</span>method_report                                 <span class="co"># factors and flows matched per category</span></span>
+<span id="cb22-4"><a href="#cb22-4" tabindex="-1"></a>m<span class="sc">$</span>traci_report                                  <span class="co"># matches by CAS and by name</span></span></code></pre></div>
+<p>In the USLCI export, about a third of the elementary flows used by
+the processes are missing from the flow folder, so they carry no CAS
+number (this includes “Carbon dioxide” emitted to air).
+<code>read_traci()</code> therefore compares flows without a CAS with
+the TRACI substance names (exact, case-insensitive); without this step,
+the TRACI global warming of most processes was far below the built-in
+GWP100.</p>
+<p>Three things to keep in mind. First, the 2.2 workbook has no
+eutrophication and no fossil-fuel depletion (the EPA removed them in
+2022). Second, ecotoxicity and human-health factors depend on the
+emission compartment, and mapping the category path of each flow to a
+TRACI compartment is an <strong>assumption</strong> (documented in
+<code>?read_traci</code> and overridable). Third, TRACI global warming
+is based on IPCC AR4, so it will differ from
+<code>lca_method_gwp()</code>.</p>
+</div>
+<div id="checking-the-input-data" class="section level3">
+<h3>Checking the input data</h3>
+<p><code>lca_check()</code> looks for problems that do not stop the
+calculation but change the result silently: repeated rows, elementary
+flows that no method characterises, processes without data, inconsistent
+uncertainty parameters, flows without a CAS number and names that differ
+by one character. It also asks whether the system can be solved at all
+(self-consumption, unproductive cycles, singular or badly conditioned
+matrices) and, when the exchanges have a <code>unit</code> column,
+whether a flow appears in different units. It lists what it did
+<strong>not</strong> check. The USLCI exchanges carry no unit column
+because <code>read_uslci()</code> already converts every amount to the
+reference unit of its unit group.</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="fu">lca_check</span>(m)</span>
+<span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a><span class="fu">lca_check</span>(m, <span class="at">demand =</span> <span class="fu">c</span>(<span class="st">&quot;my process id&quot;</span> <span class="ot">=</span> <span class="dv">1</span>), <span class="at">method =</span> <span class="st">&quot;Global warming&quot;</span>)</span></code></pre></div>
+</div>
+</div>
+<div id="limitations" class="section level2">
+<h2>9. Limitations</h2>
+<ul>
+<li>The impact method in the examples is a simplified GWP100; full
+methods are read from files you provide
+(<code>read_olca_method()</code>), and the reader has been tested only
+with invented test factors until real files are validated.</li>
+<li>USLCI documents very little uncertainty (0.6% of the exchanges of
+the full export carry a varying distribution); intervals from Monte
+Carlo on USLCI data are lower bounds of the real uncertainty.
+Pedigree-derived uncertainty is not applied.</li>
+<li>The reader does not read the openLCA library format yet; library
+processes enter through the precomputed subgraph.</li>
+<li>The validation against openLCA covers twelve processes (nine of them
+electric trucks), and the validation against Brightway a seven-process
+database.</li>
+<li>USLCI describes United States systems.</li>
+<li>The conclusions about the link rules (R1, R2) come from the analysis
+of one database version.</li>
+</ul>
+</div>
+<div id="reproducibility" class="section level2">
+<h2>10. Reproducibility</h2>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span>
+<span id="cb24-2"><a href="#cb24-2" tabindex="-1"></a><span class="co">#&gt; R version 4.5.3 (2026-03-11 ucrt)</span></span>
+<span id="cb24-3"><a href="#cb24-3" tabindex="-1"></a><span class="co">#&gt; Platform: x86_64-w64-mingw32/x64</span></span>
+<span id="cb24-4"><a href="#cb24-4" tabindex="-1"></a><span class="co">#&gt; Running under: Windows 10 x64 (build 19044)</span></span>
+<span id="cb24-5"><a href="#cb24-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb24-6"><a href="#cb24-6" tabindex="-1"></a><span class="co">#&gt; Matrix products: default</span></span>
+<span id="cb24-7"><a href="#cb24-7" tabindex="-1"></a><span class="co">#&gt;   LAPACK version 3.12.1</span></span>
+<span id="cb24-8"><a href="#cb24-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb24-9"><a href="#cb24-9" tabindex="-1"></a><span class="co">#&gt; locale:</span></span>
+<span id="cb24-10"><a href="#cb24-10" tabindex="-1"></a><span class="co">#&gt; [1] LC_COLLATE=C                      LC_CTYPE=Spanish_Colombia.utf8   </span></span>
+<span id="cb24-11"><a href="#cb24-11" tabindex="-1"></a><span class="co">#&gt; [3] LC_MONETARY=Spanish_Colombia.utf8 LC_NUMERIC=C                     </span></span>
+<span id="cb24-12"><a href="#cb24-12" tabindex="-1"></a><span class="co">#&gt; [5] LC_TIME=Spanish_Colombia.utf8    </span></span>
+<span id="cb24-13"><a href="#cb24-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb24-14"><a href="#cb24-14" tabindex="-1"></a><span class="co">#&gt; time zone: America/Bogota</span></span>
+<span id="cb24-15"><a href="#cb24-15" tabindex="-1"></a><span class="co">#&gt; tzcode source: internal</span></span>
+<span id="cb24-16"><a href="#cb24-16" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb24-17"><a href="#cb24-17" tabindex="-1"></a><span class="co">#&gt; attached base packages:</span></span>
+<span id="cb24-18"><a href="#cb24-18" tabindex="-1"></a><span class="co">#&gt; [1] stats     graphics  grDevices utils     datasets  methods   base     </span></span>
+<span id="cb24-19"><a href="#cb24-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb24-20"><a href="#cb24-20" tabindex="-1"></a><span class="co">#&gt; other attached packages:</span></span>
+<span id="cb24-21"><a href="#cb24-21" tabindex="-1"></a><span class="co">#&gt; [1] lcamate_0.1.1</span></span>
+<span id="cb24-22"><a href="#cb24-22" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb24-23"><a href="#cb24-23" tabindex="-1"></a><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
+<span id="cb24-24"><a href="#cb24-24" tabindex="-1"></a><span class="co">#&gt;  [1] vctrs_0.6.5        cli_3.6.6          knitr_1.51         rlang_1.2.0       </span></span>
+<span id="cb24-25"><a href="#cb24-25" tabindex="-1"></a><span class="co">#&gt;  [5] xfun_0.60          generics_0.1.4     S7_0.2.0           jsonlite_2.0.0    </span></span>
+<span id="cb24-26"><a href="#cb24-26" tabindex="-1"></a><span class="co">#&gt;  [9] labeling_0.4.3     glue_1.8.0         htmltools_0.5.8.1  sass_0.4.10       </span></span>
+<span id="cb24-27"><a href="#cb24-27" tabindex="-1"></a><span class="co">#&gt; [13] scales_1.4.0       rmarkdown_2.31     grid_4.5.3         tibble_3.3.0      </span></span>
+<span id="cb24-28"><a href="#cb24-28" tabindex="-1"></a><span class="co">#&gt; [17] evaluate_1.0.5     jquerylib_0.1.4    fastmap_1.2.0      yaml_2.3.10       </span></span>
+<span id="cb24-29"><a href="#cb24-29" tabindex="-1"></a><span class="co">#&gt; [21] lifecycle_1.0.5    compiler_4.5.3     dplyr_1.1.4        RColorBrewer_1.1-3</span></span>
+<span id="cb24-30"><a href="#cb24-30" tabindex="-1"></a><span class="co">#&gt; [25] pkgconfig_2.0.3    rstudioapi_0.17.1  farver_2.1.2       lattice_0.22-9    </span></span>
+<span id="cb24-31"><a href="#cb24-31" tabindex="-1"></a><span class="co">#&gt; [29] digest_0.6.37      R6_2.6.1           tidyselect_1.2.1   pillar_1.11.1     </span></span>
+<span id="cb24-32"><a href="#cb24-32" tabindex="-1"></a><span class="co">#&gt; [33] magrittr_2.0.4     bslib_0.9.0        Matrix_1.7-4       withr_3.0.2       </span></span>
+<span id="cb24-33"><a href="#cb24-33" tabindex="-1"></a><span class="co">#&gt; [37] tools_4.5.3        gtable_0.3.6       ggplot2_4.0.4      cachem_1.1.0</span></span></code></pre></div>
+<p><strong>Reference.</strong> Heijungs R. (2020). On the number of
+Monte Carlo runs in comparative probabilistic LCA. <em>International
+Journal of Life Cycle Assessment</em> 25(2): 394-402. <a href="doi:10.1007/s11367-019-01698-4" class="uri">doi:10.1007/s11367-019-01698-4</a>.</p>
+<p><strong>Data.</strong> U.S. Life Cycle Inventory Database
+(NREL/USLCI, MIT license); see
+<code>inst/extdata/README_DATA.md</code>.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

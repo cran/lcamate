@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Juan C. Gaviria-Chaverra" />
+
+<meta name="date" content="2026-11-25" />
+
+<title>Un primer ACV con lcamate: vaso desechable frente a vaso reutilizable</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Un primer ACV con lcamate: vaso desechable
+frente a vaso reutilizable</h1>
+<h4 class="author">Juan C. Gaviria-Chaverra</h4>
+<h4 class="date">2026-11-25</h4>
+
+
+
+<blockquote>
+<p><strong>Todos los datos de este tutorial son inventados.</strong> Los
+diez procesos son ficticios y los números se eligieron para enseñar, no
+son mediciones. Nada de lo que sigue muestra que un tipo de vaso sea
+mejor que el otro. Esta es una adaptación al español de la viñeta
+principal, <em>lcamate-tutorial</em> (en inglés).</p>
+</blockquote>
+<div id="la-pregunta-y-el-modelo" class="section level2">
+<h2>1. La pregunta y el modelo</h2>
+<p><strong>Unidad funcional:</strong> una bebida servida en un vaso. La
+alternativa A es un vaso desechable con tapa, que se incinera después.
+La alternativa B es un vaso reutilizable que sirve 30 bebidas y se lava
+después de cada uso.</p>
+<p>Los datos son dos tablas: los intercambios entre procesos y con el
+ambiente, y los factores de caracterización del método de impacto (aquí
+un GWP100 simplificado con CO2, CH4 y N2O).</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>ex <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">ext</span>(<span class="st">&quot;cup_exchanges.csv&quot;</span>))</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>cf <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">ext</span>(<span class="st">&quot;cup_cf.csv&quot;</span>))</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">head</span>(ex[, <span class="fu">c</span>(<span class="st">&quot;type&quot;</span>, <span class="st">&quot;input&quot;</span>, <span class="st">&quot;output&quot;</span>, <span class="st">&quot;amount&quot;</span>, <span class="st">&quot;utype&quot;</span>, <span class="st">&quot;scale&quot;</span>)], <span class="dv">8</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="co">#&gt;           type              input             output     amount utype     scale</span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="co">#&gt; 1 technosphere     cup_disposable serving_disposable 1.00000000     0        NA</span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="co">#&gt; 2 technosphere                lid serving_disposable 1.00000000     0        NA</span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="co">#&gt; 3 technosphere waste_incineration serving_disposable 0.01400000     2 0.1823216</span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co">#&gt; 4 technosphere       cup_reusable   serving_reusable 0.03333333     0        NA</span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="co">#&gt; 5 technosphere            washing   serving_reusable 1.00000000     0        NA</span></span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a><span class="co">#&gt; 6 technosphere         paperboard     cup_disposable 0.01000000     2 0.1397619</span></span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a><span class="co">#&gt; 7 technosphere        electricity     cup_disposable 0.02000000     2 0.2623643</span></span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a><span class="co">#&gt; 8 technosphere            plastic                lid 0.00200000     2 0.1397619</span></span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a>cf</span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a><span class="co">#&gt;   method flow    cf</span></span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a><span class="co">#&gt; 1 GWP100  CO2   1.0</span></span>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a><span class="co">#&gt; 2 GWP100  CH4  29.8</span></span>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a><span class="co">#&gt; 3 GWP100  N2O 273.0</span></span></code></pre></div>
+<p><code>type</code> indica si un intercambio es con otro proceso
+(<code>technosphere</code>) o con el ambiente (<code>biosphere</code>).
+<code>utype = 2</code> marca una distribución lognormal con parámetros
+<code>loc = log(mediana)</code> y <code>scale = log(GSD)</code>;
+<code>utype = 0</code> es un valor fijo. La columna <code>source</code>
+repite, en cada fila, que los datos son inventados.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">lca_model</span>(ex, cf)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>m</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; &lt;lca_model&gt; 10 processes, 3 elementary flows, 13 technosphere links</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt; methods: GWP100</span></span></code></pre></div>
+</div>
+<div id="resultados-y-contribuciones" class="section level2">
+<h2>2. Resultados y contribuciones</h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">lca_calc</span>(m, <span class="fu">c</span>(<span class="at">serving_disposable =</span> <span class="dv">1</span>), <span class="st">&quot;GWP100&quot;</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">lca_calc</span>(m, <span class="fu">c</span>(<span class="at">serving_reusable =</span> <span class="dv">1</span>), <span class="st">&quot;GWP100&quot;</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="fu">c</span>(<span class="at">disposable =</span> a<span class="sc">$</span>score, <span class="at">reusable =</span> b<span class="sc">$</span>score)</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; disposable   reusable </span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt; 0.03129444 0.03073680</span></span></code></pre></div>
+<p>Los resultados están en kg CO2-eq por bebida. Las contribuciones
+muestran <em>de dónde</em> viene el resultado y suman exactamente el
+total.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">lca_contrib</span>(b, <span class="at">n =</span> <span class="dv">5</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt;       process contribution      share</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt; 1 electricity    0.0261984 0.85234637</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt; 2     plastic    0.0040384 0.13138648</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; 3     washing    0.0005000 0.01626715</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="fu">plot_contributions</span>(b, <span class="at">n =</span> <span class="dv">5</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAqAAAAFsCAMAAAAkIPulAAABlVBMVEUAAAAAADUAADoAAGYANYQAOjoAOmYAOpAAXqgAZrYsf7g1AF41NYQ1hMk6AAA6ADo6AGY6OgA6Ojo6OmY6OpA6ZmY6ZpA6ZrY6kLY6kNtNTU1NTW5NTY5Nbo5NbqtNjqtNjsheAABeADVeAF5eqOtmAABmADpmAGZmOgBmOmZmOpBmZmZmkJBmkNtmtrZmtttmtv9uTU1uTW5uTY5ubo5ubqtujshuq+SENQCENTWEXgCEycmEyeuOTU2OTW6OTY6Obk2Obm6ObquOjk2Ojm6Ojo6Oq6uOyP+QOgCQOjqQOmaQZgCQZjqQkDqQkGaQtpCQttuQ27aQ2/+oXgCo6+urbk2rbm6rbo6rjk2rq26rq46ryKur5Mir5P+2ZgC2kDq2tpC225C229u22/+2/7a2///Ijk3Ijm7I5KvI/8jI///JhDXJ6+vbkDrbkGbbtmbbtpDb27bb/7bb/9vb///kq27k5Kvk///ryYTr66jr68nr6+v/tmb/yI7/25D/27b/29v/5Kv//7b//8j//9v//+T///8iqFsxAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAXMUlEQVR4nO2ci38bx3HHL2RkGo0MMbWaFJCsKrYouekjkFSFaSpZbtKGUNrECSW5bRoiTWwqMi3UqU2WZgjCBQnu392d3bkHHqREHIacIX7fj8Pbew3Gs1/v7h2JJA4AxSRnnQAAxwFBgWogKFANBAWqgaBANRAUqAaCAtVAUKCa0oK2k8Brv5hGNuPp/uU6t/rNhc39pcr4S+ikXBLgbJiWoEnSmEY64z9i/qWC0iUQ9DxSXtBoz2eJnB25oMSRgoLzyLQEda359X6z0k7mP3Jfveun/I/o4GfV5LVVatChN+lQ/1+TZO57xUZk4Eq62Y+H//XNZO5vfMMPz7UY+3dxBO1U00s26WclvYR2R+4f+ShgiekKeqHqB1Kvj2fO69ZJG930UFCJlgNZI5Jd2Rm6Mmmk9lHsL4KgF6rpJaOCjt4//FHAFNOb4itkQo2ESb5HS9OFzX7Ti/KZP+Yb/tAfqhVv6rc3/Y9CI1C4Mr85qWz6ViVdYMbYJGjy55v934TPY0HzNei4+wc/Cthiag9JYdAiWVmF1txqt1qL13DDW9StXvjr38VD3CheULw5BgsLzmgf7UZBo5Y0Yo8IOu7+wY8CtpiWoG9ma8JuNUymHRKUp9VOLnGLtt/yF2cNIrsyv3mMfamg0faxl4y9f+CjgC2mtgZ1ryao+4N/iEnonqzhpAUd+ChgCwlBx0zxA08o//Mv/MSSNcZO8UcKWnFxiqcHs4FVwOAUnwta/Chgi+kLOvSQ1F0KjV8495V3quMfcFz/N3OrWYPvzK7Mb84FLTyxh4ck/zBFD0l+7g5voQqXjLt/8KOALaYvqBt6zUQjF8/xtfSVTzApNuKt+ZX5a6Jc0OwlZxT0z6o8Y4e7Xnu3eMmY+4c+CphCQFDXLb6oj2/I6dCF7P38tzcLjcjAlQNv4f0k/m5S+aK4BvUWXg7x/7uafOuLwUvG3D/0UcAS+GsmoBoIClQDQYFqIChQDQQFqoGgQDUQFKgGggLVQFCgGggKVANBgWogKFBNSUHTr6Yl+Td+vsr/dL17aZI/cWsV/vKI2/QxtXy/U/gm/mSfAawwhRF0UJHi3kTytOlv8SqD7VbFhT+kL55rBYvDX5KC84s6QfeX6K9C49/wpe0Qp01/aZef60Qx2xcwgp5rpicoTcOV8A34WvwefC0TNOw20kuybXfxZwl9NzP89XG/WcujBRMH2yRoYZ8H0u7ibyHouWZqgsa/Xa+EveBQm0c+vqBbbdBpOpVdSl8gin8zn/+5eyd+z6gx3KZNYT8OoP1mA2vQ883UBA3y8HT8f5vxcCro4nrhwsKl1caghNlJ/uZm3vbDLD0c5edaYQBtV/CQdM6ZnqDh+xaplJ3wxaBUnlac2Xn1OHhpO/26EnPUCEo7+X48SOZD0PONiKD7S/QlzWwEdSRUwn65YUGHvsx25BrUb/P9GKot/X/8CM6c6QkavsYZp/hgYGdutTi6pX4NXZo+jRevG3mKT0fO/FyuNUbQ883UH5LCwwwNoNVM0KCUb6eXFJ+n4rcvi5a2Bt91xosbcdzNzrUqg58OzivTfs1EC84KLTrnflkYMvl78sOvmdhs/h57ugyNK9a438pvCGNmtl8b+nRwTsHv4oFqIChQDQQFqoGgQDUQFKgGggLVQFCgGggKVANBgWrOQtBdRFQZUGVECGo2ooEUIegsRzSQIgSd5YgGUoSgsxzRQIoQdJYjGkgRgs5yRAMpQtBZjmggRQg6yxENpAhBZzmigRQh6CxHNJAiBJ3liAZShKCzHNFAikYF/RNgh3JdDUGBMOW6GoICYcp1NQQFwpTraggKhCnX1RAUCFOuqyEoEKZcV0NQIEy5roagQJhyXQ1BgTDluhqCAmHKdTUEBcKU62oICoQp19UQFAhTrqshKBCmXFdDUCBMua6GoECYcl0NQYEw5boaggJhynU1BAXClOtqCAqEKdfVEBQIU66rISgQplxXQ1AgTLmuhqBAmHJdDUGBMOW6GoICYcp1NQQFwpTraggKhCnX1RAUCFOuqyEoEKZcV0NQIEy5roagQJhyXQ1BgTDlunrqgvbubozbzw77xvAlJ+esaw5OQOix/aVkYbPY6laTpOFcv5nMrWZ7RLtGe/PrvpUkyfwTOsanW3Rnv+lb3cubryzLqwn6kkMn5KxrDk4AdRhZ1a4UWvs3V1330qprNVxnYTPdc0E92mt7FVukLI2gfNqfatVcJ4TxGr8qmaAHD+pXN4J9sUWbK7/2zed/9/7V5/HwlbXe3U/8oR+vuN69bQg6C1CH7d9ad93F9bwVNGs1aM/Dey7+pOHRn+g/WmVB+bTftGvxqOMbTyTos2W3dT0IGluHT1fc3rX/9VP67RU6nO/f3dhbdv6fwO4EnHXNwQmgDvvy4ovdnbfvD7Ro8+XFHyZfCzt8cOedJ6H16ddf7HzHT/E30i4PF794/Manr8f9xzd2X8KwoAfvrbmDh2Rf3nLZmjNbesbGwY+2f7824fDpMIKaIgyRfsamibrY6jdptdng9STtOV5cxmUqzfn9R/djj4fTfg36+a2PlxK68tXn+EzQB/V6mMI30laYwwuCFvYPP/z1jyaf4SGoJVLvopZZa3+pNrzH/pKZnfk4hbduhE162nvZroUbJhD0Yfq4nrfcUSOo2/rn5cn9hKCWCIINr0HD2On3vhsFjXvsbz7IpoJmp/3drUZYhp5cUFp57l3b5jWob9Gas3f3eSbo4P6dEjM8BLUEdRjN0OlTfGilysVnokzA6G8cQcnT/k+fFP0kLXkEbTWGpXipoOEhPX2K9624OXwanuB7+VO8N/XqxuG/lXnVdNY1BycgiheXlX7ojC16x0nvNv2en8zTvWis6yTh5WibNrv+nux0WBGENegkT/Enovf9iW5jzrrm4AScrGuHX8Ef8ZukSd6DnoStK2VmeAhqiRP27ZB64wUt8ZukU+Gsaw5OQLmuxh+LAGHKdTUEBcKU62oICoQp19UQFAhTrqshKBCmXFdDUCBMua6GoECYcl0NQYEw5boaggJhynU1BAXClOtqCAqEKdfVEBQIU66rISgQplxXQ1AgTLmuhqBAmHJdDUGBMOW6GoICYcp1NQQFwpTraggKhCnX1RAUCFOuqyEoEKZcV0NQIEy5roagQJhyXQ1BgTDluhqCAmHKdTUEBcKU62oICoQp19UQFAhTrqttClo+a0SUCKgyIgQ1G9FAihB0liMaSBGCznJEAylC0FmOaCBFCDrLEQ2kCEFnOaKBFCHoLEc0kKJRQaf/9lhjZcUjGkgRgjIaKyse0UCKEJTRWFnxiAZShKCMxsqKRzSQIgRlNFZWPKKBFCEoo7Gy4hENpAhBGY2VFY9oIEUIymisrHhEAylCUEZjZcUjGkgRgjIaKyse0UCKEJTRWFnxiAZShKCMxsqKRzSQIgRlNFZWPKKBFCEoo7Gy4hENpAhBGY2VFY9oIEUIymisrHhEAylCUEZjZcUjGkgRgjIaKyse0UCKEJTRWFnxiAZShKCMxsqKRzSQIgRlNFZWPKKBFCEoo7Gy4hENpAhBGY2VFY9oIEUIymisrHhEAylCUEZjZcUjGkgRgjIaKyse0UCKEJTRWFnxiAZShKCMxsqKRzSQIgRlNFZWPKKBFCEoo7Gy4hENpAhBGY2VFY9oIEUIymisrHhEAylCUEZjZcUjGkgRgjIaKyse0UCKEJTRWFnxiAZSlBa0d3dj5MDIsZMzLUH3l5KFzdDaia3sQL/ZGN4j2jX/o7u47lwnSebXOZ1woEXXhgu7l+kmjX0lHVBlxBMLWvoTpyYo6dSuhNYPQis/0E4aQ3tEUK9DZpKT8Vx64PJmq+Y68XLSWGNfSQdUGXG8oAcP/6N+ZS342Ltdr684t1evX904eFC/+twf81t/dmKmJOj+rWiab70TWtmB7pvvNtzgHtHym9bcB4tx6Iy38gGvZrvWf7SaxlXZV9IBVUY8QtAH17b3rtJ0fvBe8PTg4Ybbus5T/OHTFbd3bTtmMAHlBQ1hvrz4Ynfn7ft5Kz3wx7//hx/c2B3c8+y88yTc9o2w2f30dU6HDviLH7+RHnl8Y5J/KzBVXiboijv8cI1ndG8neerSNWjZiX5KI2jHrxr3b9Kg1/l6aKUH/Fjop/fBPZcuLnnk7FbnVjmddA36+a2PlxKa3mmO1ziYSAdUGfEIQcnHZyvBxGc0udNMH+d8+ufedqnPnJKgJFwUtHsxtPiA35CSg3suCu2yqZ1vLRxo19q1cBCCKop4tKBxBKWxlEdMP6urGkGPWoO2E6I2uOeGRlAXl6SFA/76ViMsQyGooohHTfHXcx9d784aLTmzA7QGLSPplATtN2vZU3wtPsVnB5qNoT3HDz/Rx3x14DJBvZY8gpK5GvtKOqDKiEeNoP+UPsVv1etvvb/CE/3hU0VP8fyik/x6tfegccgMPvpx1a9BeTkaf9KKIKxB8RSvKeIxa1AxpiVozqvVgef4l4H3oJoizpKgUb2Xgd8kqYqI38WPx0BEAylCUEZjZcUjGkgRgjIaKyse0UCKEJTRWFnxiAZShKCMxsqKRzSQIgRlNFZWPKKBFCEoo7Gy4hENpAhBGY2VFY9oIEUIymisrHhEAylCUEZjZcUjGkgRgjIaKyse0UCKEJTRWFnxiAZShKCMxsqKRzSQIgRlNFZWPKKBFCEoo7Gy4hENpAhBGY2VFY9oIEUIymisrHhEAylCUEZjZcUjGkgRgjIaKyse0UCKEJTRWFnxiAZShKCMxsqKRzSQIgRlNFZWPKKBFCEoo7Gy4hENpAhBGY2VFY9oIEUIymisrHhEAylCUEZjZcUjGkgRgjIaKyse0UCKEJTRWFnxiAZShKCMxsqKRzSQolFBNdbBYEQDKULQWY5oIEUIOssRDaQIQWc5ooEUIegsRzSQIgSd5YgGUoSgsxzRQIoQdJYjGkjRqKBHvW6fHI2VFY9oIEUIymisrHhEAylCUEZjZcUjGkgRgjIaKyse0UCKEJTRWFnxiAZShKCMxsqKRzSQIgRlNFZWPKKBFCEoo7Gy4hENpAhBGY2VFY9oIEUIymisrHhEAylCUEZjZcUjGkgRgjIaKyse0UCKEJTRWFnxiAZShKCMxsqKRzSQIgRlNFZWPKKBFCEoo7Gy4hENpAhBGY2VFY9oIEUIymisrHhEAylCUEZjZcUjGkgRgjIaKyse0UCKEJTRWFnxiAZShKCMxsqKRzSQIgRlNFZWPKKBFCEoo7Gy4hENpAhBGY2VFY9oIEUIymisrHhEAylCUEZjZcUjGkgRgjIaKyse0UCKEJTRWFnxiAZShKCMxsqKRzSQIgRlNFZWPKKBFCEoo7Gy4hENpAhBGY2VFY9oIEUIymisrHhEAymeiqC9uxuFzTQYEHR/KVnYLLYGN+0kSebXw/l2zf/oLsadfjOZW3WuRRf1mzf8icub08qP0NhX0gFVRnxlQadIUdB+s+HalUJrcONajfSuYGAntdUf7yxs+mOtmutUqA7B36mhsa+kA6qMmAt6+HTF9e6sub1r273b9fqKc3v1+tUNL+iPac972rv37+H4wYP6W/+4NvlnFgXdv7XOoyK3Bjf9R6vpXaRqa+6DOILSaU+n4r301+zmh6aExr6SDqgyYmEE3Vp2W96/reWD99bIx4OHG27ruuvdXg7SekFjyz3zmyss6O4EpIJS+8uLL3Z33r6ftwY3O9/xU/wNunDnnSfh+m/EzcUfJl+7T/c8fuPT12PYxzcmSQboZIygvXvbv//V9cMPg3reTvLUxSme7Az/pOLyVZNRHEH9PO32b67mrcFN99Kqi6MorzF5DdqtNsIRvwb9/NbHSwlN71Od4zUOJtIBVUYsCHrw8JOHz+9+4vVzz+Lkfrt+ZW1UUC/y9AQly6Kg3BrchOvDOrSzMCBofrpda9d2qAlBz2PE4kPSs598//DDX133a8yV9NEozu2CI+hL1qDh+iDo4Ai6/91UUH9hq/HHRxD0nEYsCrpXj6vQIOKdNVpujhN0YA06CYNP8bXsKb4WH9+LGxo3+z9N/XWuKG1U1mvJI2j+wD8FNPaVdECVEYuChmd4P7V7S+tvvb+STvQjgvqn+L+Y1gjK7zvJu6Peg84VJvpwIV8cXjiFuT6sQfEUfy4jTvibpFIvRyf7TdJxb+LxHvTcRpxA0MOn9XqZGX7SX3UeY+AufpN0XiPid/FmIxpIEYIyGisrHtFAihCU0VhZ8YgGUoSgjMbKikc0kCIEZTRWVjyigRQhKKOxsuIRDaQIQRmNlRWPaCBFCMporKx4RAMpQlBGY2XFIxpIEYIyGisrHtFAihCU0VhZ8YgGUoSgjMbKikc0kCIEZTRWVjyigRQhKKOxsuIRDaQIQRmNlRWPaCBFCMporKx4RAMpQlBGY2XFIxpIEYIyGisrHtFAihCU0VhZ8YgGUoSgjMbKikc0kCIEZTRWVjyigRQhKKOxsuIRDaQIQRmNlRWPaCBFCMporKx4RAMpQlBGY2XFIxpIEYIyGisrHtFAihCU0VhZ8YgGUoSgjMbKikc0kCIEZTRWVjyigRQhKKOxsuIRDaRoVFCNdTAY0UCKEHSWIxpIEYLOckQDKULQWY5oIEUIOssRDaQIQWc5ooEUIegsRzSQIgSd5YgGUoSgsxzRQIoQdJYjGkgRgs5yRAMpQtBZjmggRaOCAvDKQFCgGggKVANBgWogKFANBAWqgaBANRAUqAaCAtWcmqAHD+rXtout/IAaRnJ0rnd340xTGmYkxd7ten3ljJMaYiTHvXr96qRlPC1BD5+uuK3rhVZ+QA0jOVJpJ66sCCMpHry35np31s46ryIjOdJ/5BN39WkJevBwg0cjbuUH1DCSo3t25T+Vp7hHHf9M1RA6WkZXYiY6LUF797bDf+1ZKz+ghpEcnbopflyKFsqofwTdu5bmyq38gBpGcnTqBB2X4uHT5bNOa4AxOfZuX5m0pzGC5tgcQQ8e6PJzyqM81qA54xZP6lPs3Va1AHVHrEEnXief3lP8cvZotxyf4pf1PcUP5ejUCTqSoj4/R3MstZo75feg1N/a34MWclQn6EiKW3VCl6QjZfRJql+DAjAREBSoBoIC1UBQoBoIClQDQYFqIOhLaCdJMrc65sRXH8Vt99Kq/2fk3MixodsGPyFpONda2Ax7Ff+z36z0m3ScP3v/Zti0kiRclG5nAAh6LP0midAmf4YoCjgs41FyjjvVb86vO9dJaq5DjX7zr+gT95dq/WaNzrfpqGsFT9sLm97cfDsLQNBjiaMaGTF8ZlqCBi3DJ3SrDRoqf0mDZWdulQXdX2r4/4WBlJp0fbqd/F/LEBD0OIIKDE25FTLsg6qfkbv+R627+LNk/rc0xf88zLnBvnhBjdqDt1CQcFt6PEat5R/gm52FL2gTxshM0E6FI0dL0+2pluKsgKDHURjvaE6l/3Wr3kQ/79KpbrUS16DVOOemGoVzl1aHb0kjpseJomc0Trdqru3PtGqpuq1wX4gcBk1/Q7o91VKcFRD0OLqL2TwarPA/wkScSpi2C8cKgg7fEiL6TXo83Q/j6lw43m826EPJPn5IKlzGYtbS7dnU5JSBoMdRGEE7tAwdlTC2F9fzubcg6NAtacT0OO2nAyHt+kd1ikSB/KYw+WMEBeNJLfDqCAmaahh2WzWa3nkzKijWoGAYfnz3C8jOXBzDxgo6ZkuCDt1CkYKgc6v5U3hhbepXny2SMm5GBcVTPBgmfw+aPfGwbWRJJiQ/JNG6sN+cS88N30IB4+oyf0jip6BOePHe/dNwUdyMCkovvcJ9LbwHBSmt9Lc52Tsjtq2VVPIR8+fxvRE97fztzezc8C0xXqX4msmRnAm/hNpfCgN2/K9ijKCUTKW4nQEgKFANBAWqgaBANRAUqAaCAtVAUKAaCApUA0GBaiAoUA0EBar5fzOSrKSMchlSAAAAAElFTkSuQmCC" /><!-- --></p>
+</div>
+<div id="incertidumbre-monte-carlo-error-y-cobertura" class="section level2">
+<h2>3. Incertidumbre: Monte Carlo, error y cobertura</h2>
+<p>Donde los datos traen una distribución, <code>lca_mc()</code> la
+muestrea de forma independiente para cada intercambio.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">lca_mc</span>(m, <span class="fu">c</span>(<span class="at">serving_reusable =</span> <span class="dv">1</span>), <span class="st">&quot;GWP100&quot;</span>, <span class="at">n =</span> <span class="dv">500</span>, <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">keep_draws =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">lca_mc_summary</span>(x)</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt;   method   n       mean          sd        cv     median       q2.5      q97.5</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt; 1 GWP100 500 0.03229446 0.009814395 0.3039033 0.03087064 0.01797096 0.05437223</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt;    mc_rel_se unc_coverage</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; 1 0.01359097    0.9837329</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="fu">lca_mc_error</span>(<span class="fu">unclass</span>(x)[, <span class="dv">1</span>], <span class="at">target_rel =</span> <span class="fl">0.01</span>)[<span class="fu">c</span>(<span class="st">&quot;n&quot;</span>, <span class="st">&quot;rel_se&quot;</span>, <span class="st">&quot;n_needed&quot;</span>)]</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; $n</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; [1] 500</span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt; $rel_se</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt; [1] 0.01359097</span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="co">#&gt; $n_needed</span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co">#&gt; [1] 924</span></span></code></pre></div>
+<p>Aquí <code>n = 500</code> mantiene la viñeta rápida; para un
+resultado que vaya a informar, use el <code>n_needed</code> que se
+imprime arriba (o más).</p>
+<p>Dos números responden preguntas distintas. El
+<strong>intervalo</strong> (<code>q2.5</code> a <code>q97.5</code>)
+describe cuánta incertidumbre tiene el <em>resultado</em>, dadas las
+distribuciones declaradas. El <strong>error de Monte Carlo</strong>
+(<code>mc_rel_se</code>) dice con qué precisión se estima la <em>media
+de la simulación</em>, y <code>n_needed</code> cuántas iteraciones exige
+un error objetivo.</p>
+<p>Lea también la <strong>cobertura</strong>: la parte del resultado que
+viene de intercambios con distribución.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">lca_uncertainty_coverage</span>(m, <span class="fu">c</span>(<span class="at">serving_reusable =</span> <span class="dv">1</span>), <span class="st">&quot;GWP100&quot;</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="co">#&gt;   n_exchanges n_uncertain share_exchanges share_active share_bio_contribution</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; 1          23          17       0.7391304    0.7272727              0.9837329</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt;   share_bio_scenario</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; 1                  0</span></span></code></pre></div>
+<p>Cuando la cobertura es baja, un intervalo estrecho significa
+<em>falta de información</em>, no poca incertidumbre. Aquí algunos
+intercambios son fijos (por ejemplo la emisión del detergente), algo
+realista: la mayoría de las bases de datos documentan solo parte de su
+incertidumbre.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">lca_sens</span>(x, <span class="at">top =</span> <span class="dv">4</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="co">#&gt;                                    exchange        rho</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt; 1      technosphere: electricity -&gt; washing 0.91528475</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; 2             biosphere: CO2 -&gt; electricity 0.32227703</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; 3 technosphere: electricity -&gt; cup_reusable 0.12141908</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; 4                 biosphere: CH4 -&gt; plastic 0.09120996</span></span></code></pre></div>
+</div>
+<div id="comparar-las-alternativas" class="section level2">
+<h2>4. Comparar las alternativas</h2>
+<p>Ambos vasos dependen del mismo proceso de electricidad. Una
+comparación <strong>pareada</strong> usa los mismos valores muestreados
+para las dos alternativas en cada iteración, de modo que lo que
+comparten se cancela en la diferencia.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>cmp <span class="ot">&lt;-</span> <span class="fu">lca_compare</span>(m, <span class="fu">c</span>(<span class="at">serving_reusable =</span> <span class="dv">1</span>), <span class="fu">c</span>(<span class="at">serving_disposable =</span> <span class="dv">1</span>), <span class="st">&quot;GWP100&quot;</span>,</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>                   <span class="at">n =</span> <span class="dv">500</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="fu">lca_compare_summary</span>(cmp)[, <span class="fu">c</span>(<span class="st">&quot;mean_diff&quot;</span>, <span class="st">&quot;diff_lower&quot;</span>, <span class="st">&quot;diff_upper&quot;</span>, <span class="st">&quot;prob_a_lower&quot;</span>)]</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt;       mean_diff  diff_lower diff_upper prob_a_lower</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; 1 -0.0004776707 -0.01706346  0.0220831        0.572</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="fu">plot_compare</span>(cmp)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAqAAAAFsCAMAAAAkIPulAAABO1BMVEUAAAAAADoAAGYAOjoAOmYAOpAAZmYAZrYsf7g6AAA6ADo6AGY6OgA6Ojo6OmY6OpA6ZmY6ZpA6ZrY6kLY6kNtNTU1NTW5NTY5NbqtNjshmAABmADpmAGZmOgBmOjpmOmZmOpBmZjpmZmZmkJBmkNtmtttmtv9uTU1uTW5uTY5ubo5ubqtuq+SOTU2OTW6OTY6Obk2OyP+QOgCQOjqQZgCQZjqQZmaQkDqQkGaQkLaQtpCQttuQ27aQ2/+rbk2rbm6ryKur5OSr5P+2ZgC2Zma2kDq2kGa2tpC2ttu225C229u22/+2/9u2///Ijk3I///bkDrbkGbbtmbbtpDb25Db27bb29vb2//b/7bb/9vb///kq27k///r6+v/tmb/yI7/25D/27b/29v/5Kv//7b//8j//9v//+T///+ThQYGAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAZqUlEQVR4nO2diXvcxnnGQR1drmTHsbtMJDrqkVSrKLpCJqlTO1QabdPUVihulTa1SRZal0sS//9f0DkxA2AwO7g/LN/3eUTsh+PFHL+dAwtAUQJBhBUNnQAI8gmAQqQFQCHSAqAQaQFQiLQAKERaABQiLQAKkVZVQJeR0J2v7JVXh3dP3btfHU7Up8UP9CF/+buZe+fV3x+7LP79oyi6/dhpXnbaOmrXDWpJNQGNorm1MgjQaOdIfFhNoxJAl7ccgLLdhT5zmQPQrVdlQCVE76Ow2rQA3flIcrm8Pa0A6Ho/+ux/kuS/HmW+EdocSG29agKaLPjyPet8d/5JksJQXEa33ibfP4qiH7zlu7yfRne+MYDe+kLgdHX4MwEo3+/OW3Hsnz7iLleHrJ2cJZaBOJ9qbldTfrQ5IT/ZNwJQbaTEzyqaar1+NZ29n7KD4mn06SkDfhbrPRxuV79hqx4nrvRBg6gJoEvd2UtAb09Zsyp7ZN6bi613HhlAv77HsVjd/5oDGuv9BJfcRQFqDLiuDnWr+tcksU/IT/YdRyrO7J/EOkrXr6Y/ZB93vuTxhAHKI5PArJtKzNyVvmblDNVU7S5+wuERDdREAcrbuqtD3v78ZcpJ2Pkq+f4wMoD++ZA3hosJa9J4tT/miIjjJqfs00R6GwOh9f7EnNs+oTyZOFwZqV0YU+8j+wSM+MdslWD/7ikbMkxOr/6YS752W00/O9WriumDBlDdSZJssv76p3+eRhpQju5Kji8ZavLTamoAPV7c5V3snG9R6xc7R/I4ASIH1BiIozKA2ifk2yVS2khsX+nxrVkvPq33ef99yAEVKIsRisvt9s++yR5upQ8aQDUBFYNENcHWgPKaj1N+Y9EpWpOkW8cxoyiW6K6mosuMOQD8OLEfpzLOfAFyYGROqJHSRmqPeWJ/iDmgM+2z4IAKw6Xo+wtuyYKv+fStO33QAKo7Bk3EBPuH//If3+4HA8omKKyHT6oAasag//np2+wJmwLqcmODCzY3iviXCIDSUANAZSWaMSivyBQQ1dmaFpB3qmyixLbnu/gMoMZAnU/N4tf7mhp9wvAuPguoPNLtJg79719Hc2f6oAHUCFA2e/j+USTh1BXJpkZsbsSbSzbbubInSax53PlHNcy0JyEGUDFp1gbyMHMddJY7YfkkabVvr88DGv2tnCS53GK2Mbn6I8fSkT5oADUAVF+AsQHVXfRMfbIvMx1z2iaqlbMu4xhA+XHGQEr/kjTJn1C1ea7LTJnrRHlAb09FJ+50U+tsWwA6rBoAKq9lf8XIswBNVo/0L+dsOHfnz/YYlP/eOdfd8MpcCNcArB/xKzrGQJ3lN1O9InNCfeiqcKFeXmlfmQv12TEov2L/tsRNXKj/7NSdPmgA3bS7mXC9aGQCoBBpAVCItAAoRFo3DVBoZAKgEGkBUIi0AChEWgAUIi0ACpEWAIVIC4BCpFURUHW7j7h56OqQ31C5TG88Wt078hwptP7cuYu4Y4nf7GY9nrbeF/cc8duT+Ani+tfX+U38LGlLluqlue2pkRaReexaf84vZYHoPOWXwcneqO/fOko+fRj2k+8OPSe08sHLWz6kE+mVQafvWpUBNY8MLSdixU/1/U0h+YmdT7Lbaxfys/jFR9x9NOe+65+4XjoSplgkkBmJf21oKZ6yzn7OL9W9qUIqT4VlQLI3ylnqaa0sZ7LGYiehVj7kDWkzuy5M+odUPUBFbYvWMBY3yQuFACpb3byWpnnUz26IJXNc3T/mxyxL3vUQIlnTPHUtNQmCc8WP/pxfJvwNFfesvDiWIcneKGee0lpZzGWNqXorz4dIE/9s6iJN/6CqD+hSdmh3v9NtCS8qPgSYyL3El3YhnuDlffXq/hd8ob6g6jZkVVOLmfHPPCSnAc01oKt7/Cn3GTeZJ/oE0nOmNqrvAeu4dn7L+0q+jt+qnEuPDvQxMv3Gs5BUnVHdGuvP+aV4AYCsYNNIZZeerKTJPnLlSiZdbliJo9OSV9K1wsotC2gmM3Y+BKd8RVoXafqHVT1AxV2+8pmjWXoPM8seL3v+j8O7+Jg/2THX/Z56ysf1hV/vf6xxyDYuaRefa0DFa0bEYx5LnhB5AlHS4nlnuT5RyRNPMzHSVQuaSY8JjBf30evdhRBLhub25/ySZ13l1duAlmQlTbYrV+pBarVB5kuXfKKzLfaNVWPhHlpl8iFa0Gie1oVJ/7CqN0kSj2/wjMXWc24sPyLLfHTP2r1f/ZZV/P1jXQpqL9cwUNzzznZNRItrtJSFFs1YQ7DINGHTuf6jzsls/+9UpkGvT1TyVC1qQDPpyQRqp/S40hGr2jqzP+eXvKtUbjpP+WV5Vqxku3IlPqcbZL50yacJFDstZ1aNefOxFk+3RvO0Lkz6h1W9FjTR1beYmC6LF5N4BoN/n+erT779yTFrDdSD9LOV7u9KRpPCL8PEMh3YL2ecdNMICC/9R59APo+0c2Q2qkaQHWsBmklPJtDVnJj17qSGtKC8jmUidJ7yS09WrGS7cqW/fekGq+SFqa6Vq18dJbqnczShma8hH1V8eU+/jcBK/8BqBii/NpF+Pe1iWkziydXhY7b30rrmYgyKAzt7xC60SDeu/+GUd8OmuLK1qk6w3t85SltBD6B2ejKBDahVnZmkLlOcN4xB0xc/ZZo1e+nJipVsV67UOcyGHKBprbCC0wUe69FByRjUrqNs+gdWM0DloEj13ryY9FwwvvtrNo36GzbRT1+poAuvmGf5Tf78KAOG9XTeQszIygBNh3bixRHZtiYdclhdvJ2eTGB38d55duAsXiUiQ12SH9q6s2KS7cqVTLq1wS75xKqVeJLkAC3Nh/6+mroY9XVQrsUsSS/46flPOlQX3+84Ui9ESkvYnWlx7UkUuBme2Th+cpp4unh9glg8YpytSj6yKkySrPRkAiv9en1JKSys66D6c36Z5sE7BHVnxUq2K1fpd4tv4JStMpMks1jMdY25R1YL+zroRDQ0pi5GD2icvndGzmasy0yJvBYtx9981U56DdI5NeZ9kny4d6ZPYroY/YPVzlF69kyt6hPwn0V2fqc6WdNZ6es1GtBseuzATr/2LNFCPac/Sz8Xl4k+3SxTclYey7NiXWZy5EqBLzew5SRT8umkVf5spiZJ7uG0lQ9eB3OrLpJxAmqp5GdLv9wX6oO12p73yG5RVjpVg5tFlpPN++Tl/qkz/PAGPygR0xZlpVM1ALRGa1ir1bX0b/V/kaemLcpKp8LtdhBpAVCItAAoRFoAFCItAAqRFgCFSKs+oP/bYio6NW3ZM+JF1sn3egSZ798TgFaVAPSmZr5/TwBaVQAUgJL2BKAAlLQnAAWgpD0xSQKgpD0BKAAl7QlAAShpTwAKQEl7YpIEQEl7AlAAStoTgAJQ0p4AFIAO6blry7UDJkkAdEhPAErL01vS168PkuTyxd6D8yqWTTR8eQJQWp7ekj7bOxCQnj2sYtlEw5cnAKXl6Svpi1/88iC5fHWSXDw9qWDZRMOXZxigW5p5gp4eQK9//wfWel48O08uX77RPtuuHKDZbbLEoptSFoMqANCz57x7//DABjSE+SYa/gvva0HFuigqb12bafjME/QsB5Q1ndeFFjTEsomGL08ASsuzHNCzPa7nGIPmtglAIwDak+fGy0zXr59jFm9vA6C0AMV10Nw2AEoH0HqWTTR8eQJQWp4ANCdMkmh5AtCcACgtTwCaEwCl5QlAcwKgtDwBaE6YJNHyBKA5AVBangA0JwBKyxOA5gRAaXkC0JwwSaLlCUBzAqC0PAFoTgCUlicAzQmA0vIEoDlhkkTLE4DmBEBpeQLQnAAoLU8AmhMApeUJQHPCJImWJwDNCYDS8gSgOQFQWp4ANCcASssTgOaESRItTwCaEwCl5QlAcwKgtDwrAjr0O89akS9POUAd21JA+0zyzVNNQO16rX1kz6ZFz42tJCZJZDwBaNVtABSAdu0JQMfjCUCrbgOgALRrz+aAYhbflycArboNgALQrj0B6Hg8AWjVbQAUgHbt2RzQ4rZOEgpPALpbdRsABaBdewLQ8XgC0KrbACgA7dqzOaCYJPXlCUCrbgOgALRrTwA6Hk8AWnUbAAWgXXs2B7S4rZOEwhOA7nq3OSIACkC79gSg4/EEoN5tAHRoTwDq3VYGKCZJfXkCUO82ADq0JwD1bgOgQ3sCUO82ADq0JwD1bisDtHhcJwmFpw/QD3t7Pz5JkssXew/Oq1g2EQCFZ1blgF48PUnOHibXrw/4ooJlEwFQeGbl7+IZpJevTgSr4ZZNBEDhmZUfUNZ0Xjw7Ty5fvtE+26Acdr5tZYDi5WFdKwTQiyc/epN8eGADGsJ8E42lBcUsvi9PfwvKyMy2oCGWTQRA4ZnVhstM7w4wBgWgQ3qWA6r69uvXzzGLLwBaPK6ThMLT14Ke7e2xMSiugwLQIT3xS5J3GwAd2hOAercB0KE9Aah3WxmgmCT15QlAvdsA6NCeANS7DYAO7QlAvdsA6NCeANS7rQzQ4nGdJBSeANQJYaeAln49Rg9TF54AFICS9gSgAJS0JwCtBWiTSRIAreIJQAEoaU8ACkBJe94QQBshCUAH9ASgtQDdBaA9eQJQAEraE4ACUNKeABSAkvYEoLUALU6SSrErCIBW8QSgAJS0JwAFoKQ9M4Cu9+fr/ejWcTPLJgKgLWv0nhlAF5Nkeet4OWlm2URjAbQIIQDtxtMGlDWgV4eTJPY0oUO/Uqqmegc0PC29lcHIVALoen/mBTSE+SYaUwvq29On0j1H39p14WkDenU4i3eOeEffyLKJAGgHmR+1Z2YMuppGk2Rx97SZZRONBdAIgPbkictMAJS0JwAFoKQ9810815ZNkrgA6Fg9s5OksOnRBssmas+0RSQdgFY7zpeyTjK/RZ65y0xtWDYRAG1Zo/fMtqAAFIAS88yMQQMv0W+wbCIA2rJG75nt4qPtmSR1C+imSRIAbctzay8zAdDt8ASgAJS0ZxbQJe/hZw0tmwiAtqzRe2YAXfLRJ7+hqZFlE40F0GrH+VLWSea3yNNxHXQ7brcDoNvhCUABKGlPdPF0AO1C2wXouCdJnSGZjVqeJPn2bEFbBmgrlk0EQFsWAG1XALRlbQ+g8pn4Mf/U2SKEvgiAogWtpxYh9EUtT5J8e7agrQJ05JeZWoTQFwFQAFpPLULoiwDoQIAuI62RPhffIoS+CIAO3YJqXTzZ2ztIkssXew/Oq1g20VgAxSSpL8/ySdLlyzfJxc/fXL8+SM4eVrFsIgDasrYL0Mxjxx84le8OLl+dJBdPTypYNhEAbVlbBejV4ezqcG539KwVvXh2LhpT5UNXbULoizoFdOhCpCMXoBzNxSyJ05czXb9+nnx4YAMawnwTjaUF7eoMrWurWlAO6NJ6P+jli+dsqvQMgGYiADrcGHQh6FyqFvTiCZvDJxiD5iIAOhygbBCaLKKdIxFIPkU3j1m8FQFQIpeZzva4DnAdNBfVmCSFR61rqwAd+atvugDGEQFQKr8k1bVsIgDasrYK0GQZ+PZvv2UTAdCWtVWA4oZlTJLIeeKG5aoRAAWg9dQFMI4IgA772PE8dCAKQDs4Q+vaLkAXd7+V/xtiI8smGgugmCT15Vn4rxDneOTDHwFQAFpPXQDjiADokNdBv5X/n2wjyyYCoC1ruwBNYrybaWOESRIuM9VTF8A4IgA69G/xGIN6IwAKQOupC2AcEQDFixvqqQtgHBEmSUO3oE0tmwiAtqytArQlyyYCoC0LgLYrANqytgdQfTMo7gfdEGGShBa0nroAxhEBUABaT10A44gAKACtpy6AcUQAlDKgQ79SyqNOgHFEnU6Shi5EOqoJaAjzTTSWFhSz+L48AWjVCIAC0HrqAhhHBEABaD11AYwjwiQJgNZTF8A4IgAKQOupC2AcEQAFoKHqApGNEQAFoKHqApGNESZJADRUXSCyMQKgADRUXSCyMQKgADRUXSCyMQKgADRUXSCyMcIkCYCGqgtENkYAFICGqgtENkYAFICGqgtENkYAFICGqgtENkaYJAHQUHWByMYIgALQUHWByMYIgALQUHWByMYIgALQUHWByMYIkyQAGqouENkYAVAAGqouENkYAVAAGqouENkYAVAAGqouENkY9ThJ8m3rpEAJegLQqhEApQPoxdOTJLl8sffgvIplEwHQ8vz1UKAEPX2Aftj78Uly/fogOXtYxbKJAGh5/nooUIKeHkDf/ehfWQt6+epEtqTBlk00FkC7OoMvfz0UKEHPjV38xbPz5PLlG+1D4oVSWl0gsjEiAuiwNdG9ggH98MAG1C4h35F1tcF0N1tlg0SdAhoetVOgtUS5BQ2xbCIAGhq1U6C1RAtQUmPQXV+V9RR1OkkKj9op0FqiBej16+d0ZvG7virrKQKgtAAldR1011dlPUUAlA6g9SybCICGRu0UaC0B0FLt+qqsp4jIJCkb1S3QWgKgpdr1VVJPEQAFoKXa9VVSTxEABaCl2vVVUk8RAAWgpdr1VVJPEZFJUjaqW6C1BEBLteurpJ4iAApALXlqBYCaqNdaAqCWPLUCQE3Uay0BUEueWsEkyUS91hIAteSpFQBqol5rCYBa8tQKADVRr7UEQC15agWAmqjXWgKgljy1gkmSiXqtJQBqyVMrANREvdYSALXkqRUAaqJeawmAWvLUCgA1Ua+1BEAteWoFkyQT9VpLANSSp1YAqIl6rSUAaslTKwDURL3WEgC15KkVAGqiXmsJgFry1AomSSbqtZYAqCVPrQBQE/VaSwDUkqdWAKiJeq0lyoD2/o4zT60AUBN5y3DYKqypmoDaGa19ZBVTT61gkmQib4EG7lq/krr0BKBVIwAKQC15agWAmshboIG71q+kLj0BaNUIgAJQS55awSTJRN4CDdy1fiV16UkP0OBaAaAl0W6ulnwH1qyk1gVAW4sAKAANrYdBIgAKQEPrYZCI5CRpNxtma8l3YM1Kal0AtLUIgALQ0HoYJAKgXQiAthbdVEDrHhcmANpadFMnSXWPCxMAbS0CoNWOCxMAbS0CoNWOCxMAbS0CoNWOC9NYAE1GAuhgZw+JdiuUaN16aVvEAG2pHgaJxgBoeFS3lnx71hEAbS0CoMXjwj3LBEBbiwBo8bhwzzIB0NaiMUySwqO6teTbs44AaGsRAC0eF+5ZJgDaWgRAi8eFe5apF0DDs9BKBEBLIlqAhrkA0NYiTJKKx4VvK9uzAaCXL/YenDvWA9Dh0+KObhag168PkrOHjg0AdPi0uKObBejlq5Pk4ulJcQMAHT4t7uhmAXrx7Dy5fPlG+wS87mnLFfEiqz90hyy18fKwDw9sQG3zdtPanWnLnt0BOoLM9+9ZsQUNsWyiEZQnAKUFaIUxaAsaQXkCUFqAXr9+HjqLb0EjKE8B6E3NfP+ebV4HbUEjKE8ASgzQypZNNILyBKAAlLQnAAWgpD0xSQKgpD0BKAAl7QlAAShpTwA6EkAhqAcBUIi0AChEWgAUIi0ACpEWAIVIC4BCpAVAIdICoBBp0QDU3HOqPl082ds7GDhRBRVSWXar7NAaR3E60imfcs+IBKDm2Xv1iT8EdfFzx4NQQ6qQytJXBgyscRSnI51MZ/kvEglAzXNP6tMHnth3xL7zhVSWPq41sMZRnI50sqb+F7+kCKh5ctR6htT5KOmQKqSy9IHXgTWO4nSl8/r3fyDZxZtn780n/rAeLRVSWfrKgIE1juJ0pfPsOb0x6Lu9vYeOr/zlC3IFOuYWlGBxuguUHqBcxcHIxRNyI6YRj0FJFqcjnWd7XNmvEglAzbP36hPJAi2ksvSVAQNrHMXpSGdC9TKTugzGv03yk/wqUSvVfCqJXwelXpyOAiULKASVCIBCpAVAIdICoBBpAVCItAAoRFoAVOnqMOKasI+re0fJMto54v9qOC2jWYn5XEbcP3+I3Lq4eyqiiThmog6TqVh/LhaLKBI76eW2C4AqXR3OxF9Z6+v9ufhXy+int46d5nHkNrw65AfEjOuYf2AGPBHr/Zk8LFkKv4XgdHn3lJFrllsvAKqkYFBU8kau2NAFKb719TQPoqa/0LSqIwTQjLkVP3L9+e94YxnvHFlpWu+LhlQkj+2vl3USOC4BUCVNz3LCyPxyGkW3p7zD570s42B1/wu20IHYPpc9t+yNxXqpxd3vCk1bFlBGfmqRZLgVH2NmMFNtZApoPBHfF/GHxXrZaZGQEABV0pjErB3jAMkWVHenq+kksQLWBS85rxMBiV4vjmc9s+qTC+ax2oX7Kwt5hOGMuyxm/FvCFypNC7GfYFI0muwAvey6VIYXAFVKAb11bAGqQRB9byZQO6lDDC08WOX7eDXbUdwKQOfpZEk2jVMxGYo59nPWYB9L8q3DbEBnetlP2QwpAKrkbkHF9DqKZoKOTMD+6DGgXi+ChW5qi+brfdmEarYVoBptHrKpOoNTfAvYIjNoRQt6s6VhWEwSG1DTKyfZwAbUut7DJjOm0VtqbJV5nLaFNqDW0JR37Lx7V4sioBiD3lhZExK7i1dXQmXzZQd2F29dLpXjynwf7wVUj0Xll2Cy4LvKRRFQzOJvrKzroJlJEosZgIKOTMD+8J5c/pPrk7Rzz/fxjlm8BaicBcXiwvvqY7FSLoqA8kv5wnyB66A3TGpCwomwABWrd/Q1UTuQ+JrLTLIV1U3nMvsblGWeOABlcOrfmdQ4Vf5g4ACU/4I0sZfbLgAKkRYAhUgLgEKkBUAh0gKgEGkBUIi0AChEWgAUIi0ACpEWAIVI6/8BZzEEzlcEfzQAAAAASUVORK5CYII=" /><!-- --></p>
+<p>Se lee como un tamaño de efecto: la diferencia (reutilizable menos
+desechable) con su intervalo, y la probabilidad de que el reutilizable
+tenga menor resultado bajo estas distribuciones <em>inventadas</em>. No
+hay valores p: con valores simulados, un valor p solo refleja cuántas
+iteraciones se corrieron (Heijungs, 2020).</p>
+</div>
+<div id="cuántos-usos-una-pregunta-de-escenarios" class="section level2">
+<h2>5. ¿Cuántos usos? Una pregunta de escenarios</h2>
+<p>El número de usos es un parámetro del modelo, no un intercambio con
+distribución. <code>lca_scale()</code> cambia un intercambio por un
+factor; aquí, la fracción de un vaso que se atribuye a una bebida (1/30
+en los datos).</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>score_reusable <span class="ot">&lt;-</span> <span class="cf">function</span>(uses)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  <span class="fu">lca_calc</span>(<span class="fu">lca_scale</span>(m, <span class="st">&quot;cup_reusable&quot;</span>, <span class="st">&quot;serving_reusable&quot;</span>, <span class="dv">30</span> <span class="sc">/</span> uses),</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>           <span class="fu">c</span>(<span class="at">serving_reusable =</span> <span class="dv">1</span>), <span class="st">&quot;GWP100&quot;</span>)<span class="sc">$</span>score</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>uses <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">50</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">uses =</span> uses,</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>           <span class="at">reusable =</span> <span class="fu">vapply</span>(uses, score_reusable, <span class="dv">0</span>),</span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>           <span class="at">disposable =</span> a<span class="sc">$</span>score)</span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co">#&gt;   uses   reusable disposable</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt; 1    5 0.05911580 0.03129444</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt; 2   10 0.04208840 0.03129444</span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt; 3   20 0.03357470 0.03129444</span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co">#&gt; 4   30 0.03073680 0.03129444</span></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt; 5   50 0.02846648 0.03129444</span></span></code></pre></div>
+<p>Con estos números inventados, los resultados deterministas se cruzan
+cerca de los 30 usos supuestos. Con datos reales, la posición de ese
+cruce y su incertidumbre son la pregunta real del estudio.</p>
+</div>
+<div id="diseño-de-experimentos-qué-supuestos-pesan-más" class="section level2">
+<h2>6. Diseño de experimentos: ¿qué supuestos pesan más?</h2>
+<p>Un diseño factorial de dos niveles explora varios supuestos a la vez.
+Factores: número de usos, energía de lavado e intensidad de carbono de
+la electricidad. La respuesta es la diferencia (reutilizable menos
+desechable); un valor negativo favorece al reutilizable <em>en este
+modelo de juguete</em>.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>design <span class="ot">&lt;-</span> <span class="fu">lca_doe_design</span>(<span class="fu">list</span>(<span class="at">uses =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">50</span>), <span class="at">wash =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">1.5</span>), <span class="at">grid =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">1.5</span>)))</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>fun <span class="ot">&lt;-</span> <span class="cf">function</span>(mm, lv) {</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>  mm <span class="ot">&lt;-</span> <span class="fu">lca_scale</span>(mm, <span class="st">&quot;cup_reusable&quot;</span>, <span class="st">&quot;serving_reusable&quot;</span>, <span class="dv">30</span> <span class="sc">/</span> lv<span class="sc">$</span>uses)</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>  mm <span class="ot">&lt;-</span> <span class="fu">lca_scale</span>(mm, <span class="st">&quot;electricity&quot;</span>, <span class="st">&quot;washing&quot;</span>, lv<span class="sc">$</span>wash)</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>  <span class="fu">lca_scale</span>(mm, <span class="st">&quot;CO2&quot;</span>, <span class="st">&quot;electricity&quot;</span>, lv<span class="sc">$</span>grid)</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>}</span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>run <span class="ot">&lt;-</span> <span class="fu">lca_doe_run</span>(m, design, fun, <span class="fu">c</span>(<span class="at">serving_reusable =</span> <span class="dv">1</span>, <span class="at">serving_disposable =</span> <span class="sc">-</span><span class="dv">1</span>),</span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a>                   <span class="st">&quot;GWP100&quot;</span>, <span class="at">n =</span> <span class="dv">200</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a>eff <span class="ot">&lt;-</span> <span class="fu">lca_doe_effects</span>(run)</span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a>eff</span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt; &lt;lca_effects&gt; mode: model </span></span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt; (no p-values: effects over the Monte Carlo uncertainty of the inputs)</span></span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="co">#&gt; uncertainty coverage of the baseline model: 97.6% of elementary-flow contributions</span></span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a><span class="co">#&gt;       term     effect      lower      upper prob_positive   relative</span></span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a><span class="co">#&gt;       wash  2.603e-02  1.184e-02  5.455e-02         1.000  6.655e+00</span></span>
+<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a><span class="co">#&gt;       uses -1.396e-02 -2.014e-02 -9.298e-03         0.000 -3.568e+00</span></span>
+<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a><span class="co">#&gt;       grid  1.285e-02 -2.114e-03  3.412e-02         0.945  3.286e+00</span></span>
+<span id="cb10-18"><a href="#cb10-18" tabindex="-1"></a><span class="co">#&gt;  wash:grid  1.179e-02  5.348e-03  2.487e-02         1.000  3.014e+00</span></span>
+<span id="cb10-19"><a href="#cb10-19" tabindex="-1"></a><span class="co">#&gt;  uses:grid -1.825e-03 -3.132e-03 -1.056e-03         0.000 -4.667e-01</span></span>
+<span id="cb10-20"><a href="#cb10-20" tabindex="-1"></a><span class="co">#&gt;  uses:wash -7.401e-20 -3.469e-18  3.469e-18         0.385 -1.892e-17</span></span>
+<span id="cb10-21"><a href="#cb10-21" tabindex="-1"></a><span class="fu">plot_effects</span>(eff)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAqAAAAFsCAMAAAAkIPulAAABm1BMVEUAAAAAADUAADoAAF4AAGYANYQAOjoAOmYAOpAAXqgAZpAAZrYsf7g1ADU1AF41NYQ1hMk6AAA6ADo6AGY6OgA6OmY6OpA6ZpA6ZrY6kLY6kNtNTU1NTW5NTY5Nbo5NbqtNjqtNjsheAABeADVeNQBeqOtmAABmADpmAGZmOgBmOmZmOpBmZgBmZmZmkJBmkLZmkNtmtpBmtrZmtttmtv9uTU1uTW5uTY5ubo5ubqtujshuq6tuq+SENQCENTWEXgCEycmEyeuOTU2OTW6OTY6Obk2Obm6ObquOjk2Oq6uOyP+QOgCQOjqQOmaQZgCQZjqQkDqQkGaQkLaQtpCQttuQ27aQ2/+oXgCo6+urbk2rbm6rjk2rq46r5P+2ZgC2Zjq2Zma2kDq2tpC229u22/+2/9u2///Ijk3Ijm7I5KvI/8jI/+TI///JhDXJ6+vbkDrbkGbbtmbbtpDb27bb/7bb/9vb///kq27k///rqF7ryYTr66jr68nr6+v/tmb/yI7/25D/27b/29v/5Kv//7b//8j//9v//+T///8A3I7qAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAdKUlEQVR4nO2djX8cxX3GD9UBU7WEswJN7kKo01rEpUlbOEMhJqHEtGBBG9epABddaAMyUOBKGizzovMRyfL82Z3fvO/r3Mue5rfr5/l87L3dnXl27varmdk9aZ+egCDG6qVuAATVCYBCrAVAIdYCoBBrAVCItQAoxFoAFGItAAqxVpOATnpGm3Llt3JxS/1XLDj7m/0aG1eJip3snC0xcDrZ2SzfXFsLao/WBeiUFlMDa6HgmRpAfSUqBkDvczUKaMDdtDcy/0UKFuQrLQ8o1BmtCdCx7AbP/C39ty++vdjrPfY+bf2833toV0Iltw/Eyb/1ehvPuspU6qH3TU3y0cUkoH+42Nv4e1tEGwnr9jsFqNthPTXWssDG38kCcu2/v2c8oJZp/YDO+jTqb+zqwVu+sOSp2YDtLae2VAHQhy6act5IH43WHrq4GexwngrQiZ1vmM0V3TnEWuuYg2oYzRB/skNd2u/7xInc8bnsOxXJs/73b8n/zAgtGXqWDCRX+SGetv2vwswaKR1vb/xGfLuT2eE8CdCwAF11TUqnwxBzrR3QWX+g9lFXOrAFFaAP/ux3rqohdSyr5gGl7vR4ezMwMjUGpl54BONJgE57toD3gFqntV8kTR21s35InhrLe39hppRm37QEUJpN0rXQNMDfHiC/w3pSrYkqeKLnoLdwPdVSpQNU/P6inW42Bqj1BKCd0doB9Vhmh3il//tXQ2PNEG/h8kaBmx77MzvIMz/EA9DWau2AykuY3wh5sULdmsRvtk3X14rDH9wSJ/9l+sPyiyR1YW7h8kZqp7wGelZd/gQ7nGf+IgmAtlZr+SZJMuRv1JsReGBfjVRBe5vJ3oafBjejRt5vEMDljXQNd5vJ7XCe+dtMALS1Wj+gYibnhQ+qO/J055xeHF/sbd5SN9W/774mmpkb9QGgVOyLAC5vpCTnmw99kN1hPf2N+n/YBqCtVtd/m+l4exAvBPFVdwGd9f9UdqVjfH/UbnUX0NwkF2qnuguoyE1yoVaqw4BCXRAAhVgLgEKsBUAh1gKgEGsBUIi1ACjEWgAUYq0GAZ311W/CHW/nvryZ+t/Cm53bzdfKalr8g+Swzrfv5/dWFl1MgfEcx5uY35qWu8sOWdeMyDuYR8u/yzaqUUDVaZv1mwU0PEKk+tKnrqJixebj7ZHbveAhm4ALgC6pWf+n9JtDk592HVC7GYCeghoF9Jmnb4mTN66dvaV+U4N+/fJ4u7dxTf/1MP2WqPlsZ+eu93u9Af09+0hUlT3Z0b8oJ+vo8iMqP3BWW7/ubXxP/USYv70fOPt+8MdLapv38IcLfPSvO3uT8HhjKjvRv0qqq9LmTXOYwezctZ6ztX9g5Y+mdsvPw7RCvW19oFHwBnMtU9uuud9z0eUy79K+KXdUY9lBNQros2/KE/745/Qb7ZvqF4TptzGPt+mvPeQHPzl7yxGkfuGd/tP7yso6W3k++rqoPiXGqm+KyfOnxlyzv9AqC2jfH47KZ3yoUGASHm+qflbUubctzfSgga1tdejQ17v8j4npdIM/pAot7G9V23pKxXdp7TKfa+5vszqiRgEdTUZiOpievaVGavmfWk7MUn7ADtCR/e/cblVZZ3tu1xa1wCgrs43+/fGWcPsLrXKAjjJlCj6BSViWWjLb2ndVpv7nQAMavAvT6tAhPKoFdCs7jcl/EOE2f5zMu7R27k1s1c2MWq1mAZ1uivGIAKWuRH6AqkuRn575Y5CBG+J3/X9VZZ1t9vRmrGj0U/Wm+g+b6wANz6kQWR9d0Zlk6sjh3YzwtqWFOSi1Pmh13sH+ZNr1cfaZf/kPwm2zP6XFd1k46rj8MYIdULOAHj/9h5/slwFqRuy5AM1dY+UBzVhNz36xQzODjd2AnIo5aA7Q0Ed3lc4kW2frAz3C1wMatDoGqJpu564cKwCdKPwK77LkqBnLDqlZQMVvr23SeZyqP880wzUtN/wpFXlAK8o62+zpzlodP3Vdjm7q1E7n60HdEB/6KGNvkil7svMzM4DalpYBGrY6dFBD9dZ+/ui5OUzmg7CfpZ8LFN5l2VFDyw6pYUAn6uc9uEjaNBc+9AfvjqAMoFVlna0/H/riJmM1Vk/Lpa6lXw4oXXvRX+TnD5fxIePAJDye8E8dy18kqemps/WtzgBqL8t0K9SB1GX3ufANZlqmP8vgIqn4Lq2dPWreskNqGFDbFZXdOtpwdw0zgFaVzdxmMkXH5mGK3kr/kbKcgm38h7sGyzer13vmqd3C4TI+ZOxNMscLro5NVXcYuTtj6ztl32Ne8/ekZCuUo55Khm8w2zK17Vo4qyy8S2tnjzrtBQ+m7JTwXXxUq1wi1/Zqs+pH6nazN1xGADSqyQp/WV8L2rTaGIBaAdCICr9asFjtOtDeq+6ZAagVAIVYC4BCrAVAIdYCoBBrAVCItQAoxFrNA3rI1azRt9pkw7h6sWgYAF1OHM7dur1YNAyALicO527dXiwaBkCXE4dzt24vFg0DoMuJw7lbtxeLhgHQ5cTh3K3bi0XDAOhy4nDu1u3FomH3E6B/xkDrfpNsP30AGhUATWkGQKMCoCnNAGhUADSlGQCNCoCmNAOgUQHQlGYANCoAmtIMgEYFQFOaAdCoAGhKMwAaFQBNaQZAowKgKc0AaFQANKUZAI0KgKY0A6BRAdCUZgA0qlUAbQzudb/Jhb3qAACgp2oGQMvUbUCPnv+ksZaUCoAuqGUBPd62sUzmFT0i94J6Zu+GeVLw2VuFQu7hqWohq/jH5OfLHtLj9tVuFeqj1j7YiWc7AVAAKjQ0OsvEvDp+alfM/nxXjEf62fhiulksRNgq5tSCqrhUh0LZw7FlcUJUmrVxQ4Dee+eqOHpuT9x58vbRpeHwqhB3hsMnPpGAvqbWQgHQFgJ6/JN90xmaV1OC660RrWnJDYVCYrxB6Q5mMXv8lnDlC2W/ecM88XT22MWRODFrTQEqDi6LA0niweW7v9qjfvPulU/EwXlxdOkyQavLHDLXSoB2V+qz+eq7nx1+/Vf/lHlFi6+++8veA2rly4dLC331yNuHZkEbPv3OZ4flhl//WB7rwuHhN794+aULh3btrQtVZ2tBQI9euP3hu+fv3dijFUkncSr0EJ8f5tGD1mndb3LJHpSGcRqiw1cnO4/qYIzHzRBfViicg/ppZ4nhV5QSIfvNyYDG/JlZa6wHvXvl4ysfPf+x7DfFTT24Xxr+cA+AdgVQNTxr4uyr4+3BYbBdAlpSKAR0ZoMqSw1Vw8YjuWaST9X43hig4ubrL9678e55cfeVqxZJmpAC0G4AWpxeUt95KI6fDgAtFsoA6jvNMkMDqA5v1OkRjQJ6Z6hnoQrJ5/Zo4glAuwOoigPdDF6pcKhDBZEb4guFRHUPWij7JaVnvWlvM03NWnOAqmt4ObRLSoc/evWqHejvF0Ab07rf5LJeev5InOlXuqcb+QhQuqzPFxLZOehUJ6PpLfmydB9U31G190FprTlA5xcArdO63+TaPv3p3GnK5ek65Q0DoIEA6Cpm096ceVEn/x71ckXX/k3SvC1hYQZAU5rhl0WiAqApzQBoVAA0pRkAjQqApjQDoFEB0JRmADQqAJrSDIBGBUBTmgHQqABoSjMAGhUATWkGQKMCoCnNAGhUADSlGQCNCjE0Kc0AaFQANKUZAI0KgKY0A6BRAdCUZl0GtKHrEwCa0gyAAtCmvVg0DICu0LCOe7FoGABdoWEd92LRMAC6QsM67sWiYQB0hYZ13ItFwwDoCg3ruBeLhgHQFRrWcS8WDQOgKzSs414sGgZAV2hYx71YNAyArtCwjnuxaBgAXaFhHfdi0TAAukLDOu7FomEAdIWGddyLRcM4AFrThlpAF/wbDgCa0gyAAtCmvVg0DIAuJw7nbt1eLBq2HkALmXk+X++Mflb0mX3/9FIAytOLRcPWAmghB8/m622PKCyPHlxOu8cAlLUXi4bNfdZsXoLOQBR3X1ELs5ZrSSGDxCx8eI4O0gOgrL1YNGxRQE0Gorh5mRZ2TTfBqZCDl11QkU8f9jl4S6f4LQhok7mK0Jq1NKA6A5EWPhExo8OSHDyzUEM8pY/M+mEGCXpQnl4sGrbwEK8zEOUIP1RZiGot1LjX2yzk4NkN8iLpBzrnltYAKG8vFg1bGFChMhBpbDdyace+JVVzUGG2kIIcPADK04tFw+Y+azSaHzzxiclApDmoXNi1XEsKOXhmoSLvfWouAOXtxaJh85+1g+Hw57LfvOmu4mlsvxlcxZsu0t8HDTLzzGLaU4u5c/DwXXxKLxYNa/KsvecAnU8AlLcXi4Y1eNZMBt68LZknBw+ApvRi0TAO38XHzABoGi8WDQOgKzSs414sGgZAV2hYx71YNAyArtCwjnuxaBgAXaFhHfdi0TAAukLDOu7FomEAdIWGddyLRcMA6AoN67gXi4YB0BUa1nEvFg0DoCs0rONeLBoGQFdoWMe9WDSsDYA2JACa0gyARgVAU5oB0KgAaEozABoVAE1pBkCjWj0vfk0N4+rFomEAFICeihkAjQqApjQDoFEB0JRmADQqAJrSDIBGBUBTmgHQqABoSjMAGhUATWkGQKMCoCnNAGhUADSlGQCNCoCmNAOgUQHQlGYANCoAmtIMgEYFQFOaAdByBe+vXYAueWJ4ffoNeAFQAHoqZgkANU+sv/fO1UZaUioAWgjtM4+ynvV79HxVk91HD69WOw9rQv7081jNg7DNovQQKgmQzCiATZed62muC7/JObR6DwpAV1UdoIXQPsJH0qMyU87tmuw+2qoKiW+qQv50eVPbLUoPYZMAxeFEUanLzvE87IXf5BxaGNC7rwx/9M97R//46hMfyR6U1l4FoKupDtBCYIoYb1yX/ysexyMf+GMA/boiYMWUN7XtouIQwnSwXz12ceTKtgVQivf44d7RpatqiKe1oQE0dTZZqZZOsUsu3f5CaB+9euRttS+T3fflw+Xlg3S/TG1rUn4IlQT4zS9efumCK2tzAU9JywJKAUn3buwFwYgY4ldVXQ9aCO0TbvpI2T4uu8/2oF9WhPyZ8qJkDlpyCJ0EOHnUz0Fb04MevXA7AFRdJ90EoKupDtBCaJ+wbB1vE28uu08CSiF/X1WF/JnyJYCWHULX/KyFgKIHbahhMa/KOai7irfA6Oy+yBzUly8AWjoHlTxO1ExjINoFqJ2DmmDEcA66YktKdd8DWgjtEyLkzWT3ieAqvjzkz/NcALRwCDfSH7awB6Xr9r90PajsPnEVv7LmuA8ahPZpXnT3NrLZfQ7Qw4qQP1s+A6iNT81XMUmA7QRUuDv0Dbdk7WbtAnRRWUAXqvTefu3ujFlLAJVdZj6Au6GWrN2s44Cab5IWqWOyASsVmLX4m6S8AOii4urFomEAFICeihkAjQqApjQDoFEB0JRmADQqAJrSDIBGBUBTmgHQqABoSjMAGhUATWkGQKMCoCnNAGhUADSlGQCNCoCmNAOgUQHQlGYANCrkJKU0A6BRAdCUZgA0KgCa0gyARgVAU5oB0KhWuUhaa8O4erFoGAAFoKdiBkCjAqApzQBoVAA0pRkAjQqApjQDoFEB0JRmADQqAJrSDIBGBUBTmgHQqABoSjMAGhUATWkGQKMCoCnNAGhUADSlGQCNCoCmNAOgUQHQlGYANKoaQKPsNtCw6k+aAwdrNwOgUQHQlGbrBbT0mcqtiEIMxATQYrbhYfjY+Ey2YVWuIT3QW5YykYVmTberUMVlIKrneSv7eZ9G23JAjQDonIfXi5Jswy+DdEKVimCzDQtl7Yaxe3S8X9MqRCG6DERBuYY2OnG+53nzA5RgO3puT9x58vbRpSHFd9wZDp+gvITXaO3IhB+2KAoxEA9AS7INHwjSCVVUkc2VKZQ1ixOVjKSUXSuJobEZiGJGuYY2CamtgIqDy+JAknhw+e6v9mwQ0sF5cXTpMkFLJVoWhRioDlAW2Ya0oA2ffuezQ5VtWJVr+PWPpZ1OJvz04cNgrSLXkBY619BuPOVcwyVUAejRC7c/fPf8vRt7tCLpJE6FHuL1MN+2IK9APHrQkuDBzBzUzSGnm8WyZkFDtuo3VWShWyMVohCFyUCcDGjMt9GJre1B7175+MpHz398hRIO9eB+iUI9PKBti0IMxAPQkuDBEFCibXrGDPGFskFWoWEsuyZEIQrRZCDKNXuRRNGJrQVU3Hz9xXs33j0vJ5dX7aURTUjRg67csOpswxDQoNOsnoMqI8NYdlGcg5qMOZ9rqHa0F9A7Qz0LVQQ+t0cTzwygbYtCDMQD0JJsw8oetFA2yCo8eXM/GPflmrYvRCH6DEQ1xJvoxPYCqq7h5dAuKVXX52ag9yN6y6IQAzH5qrOYbZiZg05NDKGKjqvINbRZhZmFNilEIfoMRDXEm+jE9gI6j+7DKMS1Nqzcy2Qbzi+Vazhnu7oL6H0ahbjWhlUAar8RmlM613CudnXvm6RFBEAXFVcvFg0DoAD0VMwAaFQANKUZAI0KgKY0A6BRAdCUZgA0KgCa0gyARgVAU5oB0KgAaEozABoVAE1pBkCjAqApzQBoVAA0pRkAjQoxNCnNAGhUADSlGQCNCoCmNAOgUQHQlGYAtEruQgeApjQDoFUCoCzMAGiVACgLMwBaJQDKwgyAVgmAsjADoFUCoCzMAGiVACgLMwBaJQDKwgyAVgmAsjADoFUCoCzMAGiVACgLMwBaJQDKwgyAVgmAsjADoFUCoCzMAGhB5q0pNgFoajMAWhAA5WQGQAsCoJzMEgCaj0JUj1udbb3t4vymvSDVj5ZVyX6uoH0Itg3202+rqlo2uOVkp7exGz6aFYByMkvXgzpA6ZHV096Zt22cn03qc0+zrkr2cwVVGKCvJvTbqgwE1OWDeMBpJuQPgHIyawxQG4+gMxApM4EWd1yWQnUUIqX6bVyXPaiP8zNP9jeA1qWqzExt3XXaqBX1tiqr6fLBRhIA5WnWNKAmA5FyZuTCrom6KESX6ufj/Cip71Cl+pGqkv18QZMJaNaMaqpRebfxl70H5DYf8hfGECpA1x7fBzWnKKA6A5EWPhFR1AZ56XwzmoPaOaJK6hOuB61K9vMFdUdp18zPXXW1MPqK8oCo60YPytOs8SFeZyDKIVyleug1URuF6AD1YVQ+NG3c623WJft54Pya1Fv11WY2H9hvBKA8zRoHVKgMROoijXTacU0Pqns/Cajv4cyUcI45qC7o5p4Ws9o5qC5vNz4NQBv2YtGwwlmj0fzgiU9MBqKaZD55266JuihERWHQg2ZiJ0l1yX6FIdu/rapqprxdG2OIb9iLRcOKZ+1gOPy57Bhvuqt4GttvhlfxFVGI/j7oNJPU50PTIsl+pgfNJPvVVcveB5ULmlYUMtTwXTwLs9O8D7pwFOLCqX6kRZL9AgFQnmanBehSUYiLpvqRFkj2C2sVQ/4AKAszfBdfJQDKwgyAVgmAsjADoFUCoCzMAGiVACgLMwBaJQDKwgyAVgmAsjADoFUCoCzMAGiVACgLMwBaJQDKwgyAVgmAsjADoFUCoCzMAGhUADSlGQCNCoCmNAOgUQHQlGYANCoAmtIMgEYFQFOaAdCoAGhKMwAaFQBNaQZAowKgKc0AaFQANKUZAI0KgKY0A6BRAdCUZgA0KgCa0gyARgVAU5oB0KgAaEozABoVAE1pBkCjAqApzQBoVAA0pRkAjQqApjQDoFEB0JRmADQqAJrSLA2gJY+yPXkp+4DOWb9Hj+x0D0WeuqXPk1NZXCouJvdwz9kj+y63Tmu+alu2WknyXDPicO7W7cWiYY0DOsnSQk+bn53b9Wlx5mnLmTw5W2eae87ttPcn+za3TixS7YyvVnhmfTPicO7W7cWiYfas1QfM/c87V8XRc3sUpHB0aUipCXbPa0OboaA1e+yvR+558cLwOB75YI7gceA202P22EVFkYpO8FUpSe6R/TC3bu5qW74aAOVh1hCgVQFzB3JdknhwmUJAfLmjS5dt+odsgtQ3v3j5pQuHh289GobFZcLhvvTbTRFTx6xnquZy65apFiTPNZiDBq1bVYBWBMwdvXD7w3fP37uh97o9QaiS1mRAc1Dq03ynRzkxhUiaIE9O1tmhbk73hJmqag7qw47nrhaEf6AH5WHW1BBfETB398rHVz56/mOK9TKJNGpPHlA5ripAt3sUJUPpcgTKwGXECZc6R6VdfJwmbWrCZHxVBWiQW6c1R7UtXw2A8jBrClBRHjAnbr7+4r0b78pR/5WrQbk8oPqaehBOGSlDM0yLCyNpFDymjlwbmIJeBGgm2GvOakEeGADlYbYqoLGAuTtDPQtVSD63Z/YUhnhzm2k8sJfWms8gHK4QLCv0/SJx8oZa81VFSQ86ZzX0oOzMVr7NFAmYU9fwtEeWo2y5YI8FVPeQClA54tqZorlP6e+Dmh40zJNTpNlUWVdVmDnoNCg5Z7UtVw2AMjFrzTdJi6XOBWbv7VcXqxEA5WHWHkAXSp3zZjp5blHhmyQuZq0BNJ0ZAE1pBkCjAqApzQBoVAA0pRkAjQqApjQDoFEB0JRmADQqAJrSDIBGBUBTmgHQqABoSjMAGhUATWkGQKMCoCnNAGhUADSlGQCNCoCmNAOgUQHQlGYANCoAmtIMgEYFQFOaAdCoAGhKMwAaFQBNaQZAowKgKc34AApBDQqAQqwFQCHWAqAQawFQiLUAKMRaABRiLQAKsRYAhVirMUDvvjI0zwI3r8zT7hOr0Cy/Ia2Yfl4lDbv3jnmKcRI1Bei9d66ax9mbV/RURr0hpQrN8hvSiunnVdIwcfOqzyE4fTUFKD2TWT8p1L8qS6k5ZRWaFbSOV8NoI8uGBU/bTqGmAD164bbQyQr+FYMeodCsoHW8GkYb039epZ/Yf3ZhiKdBQL8v9+roUsL3VdUsv4FZw3h8XiUNO7p0VbGaSE0AenM4PF/aI6QnoV09KMuGJf7E1joHpfl1WrVrDpr+8yr7xP6lE4Dee+eyu/hTr3iMpYVm+Q1pxfTzKmkY/dS0fIhX0jfN6GfP3D47GKacW1c2i9d9UHafV/knlvAGLb5JglgLgEKsBUAh1gKgEGsBUIi1ACjEWvcxoCc7Kui2d2ZfTHobu5Mgjdbq2/dd2VF+X61MPDNFLperbE91aS3Zwuv5IqaFtQfKhpm3TPc1oAPz6nh7pP7l5U/7ZKEI3CUBjaiuhfUHmi4Sj8pMAFTok1jbpS3cB60D0LoW1h9o0f6fkwCoPIf9Xu9B+W9TjfqEFi031XZdZEJdEK1SdnK2kFvOzl3vq/0UXX/NA6qL64NN6IWqbYjSlQYzVVNusyZqt/q5MQfVh9+kIlu/lgZ6u2th5EAt7kIBqPA96MnOpoKRljSg2n5JldTM9Ef5QrSkf7O+pECCcbw9kNsdoLY4MS597KoFVFXq6ZpEX9+9FBpYfdCglbP+pm9M0IPWHWiJ/pqL7mtA9UXSwAGqBmYJXX7gVLO/2ZZirlBIrU+pTxupGmp94gANi+dWhWHP1lT0jQIwqbvcd+11gAaNCVpad6Cy6WtLdF8Dmu9BJ4ZYM4PMAirGekTPF1LDZ8CUng5sWUBtcToa9W9m1Q3xu/6/EEy73Rw0aKWuabYHgNYdyL/V1gmAigBQM1UrB1TNLs/s5wvFALXTv+nZLzQ6oXUUUHPQoJW+UT0zFYgfCIC2UUVApxvZoT0PqHqVL6TWp37aaId8U8YWF8dPXZfU5mrPAag7fA7Q/GSk7kAY4tuososk2e3IM2uve9x5HQ8Mc+piJFvIXSQZpo63N7MXSbo4jcqbwh0iAihdaZ3sbOzagwat1JflZrttYeRAuEhqo+xFkj6JZijsqe+T7B2ksZkAqmF82vM7w0LuNpMhoeQ2k+rNpup2kVmNAKpuKj3z1K47qMj1oHa7aWHkQBPcZuq2Wv1l4eJf1HISAJ1Li37VyUstvk8PQOdTm/ugdvf/ABRiLQAKsRYAhVgLgEKsBUAh1gKgEGsBUIi1/h/lcpmHXqx+JwAAAABJRU5ErkJggg==" /><!-- --></p>
+<p>Cada efecto es el cambio de la respuesta cuando un factor pasa de su
+primer a su segundo nivel. En este modo el intervalo refleja la
+incertidumbre de los insumos y no hay valores p; esos corresponden a
+experimentos con réplicas reales.</p>
+<p>Dos precauciones al leer la tabla. La respuesta es una
+<em>diferencia</em> cuya media está cerca de cero, así que la columna
+<code>relative</code> (efecto dividido por la respuesta media) es enorme
+y aquí no informa; lea los efectos en kg CO2-eq. Y el efecto de la
+interacción entre usos y lavado es del orden de 1e-19 o menor, es decir,
+cero numérico: en este modelo las dos contribuciones simplemente se
+suman.</p>
+</div>
+<div id="cuando-los-datos-no-traen-incertidumbre" class="section level2">
+<h2>7. Cuando los datos no traen incertidumbre</h2>
+<p>Si se quitan las distribuciones, el modelo queda como una tabla de
+valores únicos:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>plain <span class="ot">&lt;-</span> m</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>plain<span class="sc">$</span>ex<span class="sc">$</span>utype <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="fu">lca_uncertainty_coverage</span>(plain, <span class="fu">c</span>(<span class="at">serving_reusable =</span> <span class="dv">1</span>), <span class="st">&quot;GWP100&quot;</span>)[<span class="fu">c</span>(<span class="st">&quot;share_bio_contribution&quot;</span>)]</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt;   share_bio_contribution</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; 1                      0</span></span></code></pre></div>
+<p>La cobertura es cero: un resultado determinista no dice nada de la
+incertidumbre. Si se necesita explorarla, la matriz de pedigrí permite
+declarar de forma explícita qué tan buenos se cree que son los datos y
+construir un <strong>escenario etiquetado</strong> (véase la viñeta
+<em>lcamate-pedigri</em>):</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">output =</span> <span class="fu">c</span>(<span class="st">&quot;cup_reusable&quot;</span>, <span class="st">&quot;plastic&quot;</span>),</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>                     <span class="at">reliability =</span> <span class="dv">3</span>, <span class="at">completeness =</span> <span class="dv">3</span>, <span class="at">temporal =</span> <span class="dv">2</span>,</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>                     <span class="at">geographical =</span> <span class="dv">2</span>, <span class="at">technological =</span> <span class="dv">2</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>sc <span class="ot">&lt;-</span> <span class="fu">lca_pedigree_scenario</span>(plain, <span class="fu">lca_pedigree</span>(plain, scores))</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>sc</span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt; &lt;lca_model&gt; 10 processes, 3 elementary flows, 13 technosphere links</span></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt; methods: GWP100 </span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt; SCENARIO: pedigree-derived uncertainty on 4 exchanges (not documented uncertainty)</span></span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="fu">lca_uncertainty_coverage</span>(sc, <span class="fu">c</span>(<span class="at">serving_reusable =</span> <span class="dv">1</span>), <span class="st">&quot;GWP100&quot;</span>)[<span class="fu">c</span>(<span class="st">&quot;share_bio_contribution&quot;</span>, <span class="st">&quot;share_bio_scenario&quot;</span>)]</span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="co">#&gt;   share_bio_contribution share_bio_scenario</span></span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="co">#&gt; 1                      0          0.1313865</span></span></code></pre></div>
+<p>El escenario no son datos: dice cuál <em>sería</em> el intervalo si
+los datos tuvieran la incertidumbre genérica que implican los
+puntajes.</p>
+</div>
+<div id="un-informe" class="section level2">
+<h2>8. Un informe</h2>
+<p><code>lca_report()</code> reúne resultados, contribuciones,
+incertidumbre, cobertura y la declaración de lo calculado y lo supuesto
+en un archivo html o Word. Necesita los paquetes <code>rmarkdown</code>
+y <code>knitr</code> y pandoc:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">lca_report</span>(m, <span class="fu">c</span>(<span class="at">serving_reusable =</span> <span class="dv">1</span>), <span class="at">n =</span> <span class="dv">500</span>,</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>           <span class="at">title =</span> <span class="st">&quot;Vaso reutilizable (datos ilustrativos)&quot;</span>,</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>           <span class="at">goal =</span> <span class="st">&quot;Ejemplo de enseñanza con datos inventados.&quot;</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>           <span class="at">assumptions =</span> <span class="st">&quot;Todos los valores del inventario son inventados.&quot;</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>           <span class="at">file =</span> <span class="st">&quot;informe-vaso.html&quot;</span>)</span></code></pre></div>
+</div>
+<div id="lo-que-no-debe-concluirse" class="section level2">
+<h2>9. Lo que no debe concluirse</h2>
+<ul>
+<li>Que un vaso reutilizable sea mejor o peor que uno desechable: los
+datos son inventados.</li>
+<li>Que un intervalo estrecho signifique poca incertidumbre: mire la
+cobertura.</li>
+<li>Que una probabilidad de una corrida de Monte Carlo sea un valor p:
+no lo es.</li>
+</ul>
+</div>
+<div id="referencia" class="section level2">
+<h2>Referencia</h2>
+<p>Heijungs R (2020). On the number of Monte Carlo runs in comparative
+probabilistic LCA. <em>International Journal of Life Cycle
+Assessment</em> 25:394-402.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
